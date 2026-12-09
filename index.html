@@ -20,30 +20,107 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lora&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ===== 頁首導覽 ===== -->
+  <!-- ===== 頁首(照官網 https://www.velvet.com.tw/ 的頁首:公告列 + 語言/LOGO/功能圖示 + 主選單) =====
+       - 公告列、選單文字與連結都和官網相同;官網上有變動時,這裡要同步修改。
+       - 會員、購物車、找商品等購物功能本站沒有,圖示直接連到官網對應頁面。 -->
   <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="法絨 Velvet Patisserie 回到頁首">
-        <img class="brand-logo" src="images/logo.png" alt="" width="461" height="600">
-        <span class="brand-en">velvet</span>
-        <span class="brand-zh">法絨</span>
-      </a>
+    <div class="announcement" aria-label="最新公告">
+      <div class="announcement-track">
+        <a class="announcement-item is-active" href="https://www.velvet.com.tw/pages/new-year-enterprise" target="_blank" rel="noopener">春節大宗禮遇最低 82 折起 ☄️ 即刻諮詢卡位領取方案</a>
+        <span class="announcement-item">狂賀🏅榮獲經濟部2026新味食潮FUN FOOD TAIWAN肯定</span>
+        <a class="announcement-item" href="https://www.velvet.com.tw/forms/weddinggift" target="_blank" rel="noopener">沉浸式浪漫喜餅品鑑｜台北・高雄 ➤ 預約限量席次</a>
+      </div>
+    </div>
 
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">
-        <span></span><span></span><span></span>
-      </button>
+    <div class="nav-bar">
+      <div class="nav-top">
+        <a class="nav-lang" href="https://www.velvet.com.tw/" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+          <span>繁體中文</span>
+        </a>
+
+        <a class="brand" href="#top" aria-label="法絨 Velvet Patisserie 回到頁首">
+          <img class="brand-logo" src="images/logo.png" alt="法絨 Velvet Patisserie" width="461" height="600">
+        </a>
+
+        <div class="nav-actions">
+          <a class="nav-icon nav-member" href="https://www.velvet.com.tw/users/sign_in" target="_blank" rel="noopener" aria-label="會員登入(官網)">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.2c1.2-2.1 3.2-3.2 5.5-3.2s4.3 1.1 5.5 3.2"/></svg>
+          </a>
+          <a class="nav-icon nav-cart" href="https://www.velvet.com.tw/cart" target="_blank" rel="noopener" aria-label="購物車(官網)">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.2 10.5h10.4L20 7H6.3"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>
+          </a>
+          <a class="nav-icon nav-message" href="https://page.line.me/?accountId=vnm9519s" target="_blank" rel="noopener" aria-label="聯絡我們(LINE)">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="13" rx="2"/><path d="M8 21l3-3.5M7.5 9.5h9M7.5 12.5h6"/></svg>
+          </a>
+          <a class="nav-search" href="https://www.velvet.com.tw/products" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>
+            <span>找商品</span>
+          </a>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
 
       <nav class="site-nav" id="site-nav" aria-label="主要導覽">
-        <a href="#story">品牌故事</a>
-        <a href="#products">禮盒系列</a>
-        <a href="#contact">門市資訊</a>
-        <a class="nav-shop" href="https://www.velvet.com.tw/" target="_blank" rel="noopener">線上訂購</a>
+        <ul class="menu">
+          <li class="has-sub">
+            <a href="https://www.velvet.com.tw/pages/about" target="_blank" rel="noopener">關於法絨</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-label="展開關於法絨"></button>
+            <ul class="submenu">
+              <li><a href="https://www.velvet.com.tw/pages/velvet-press" target="_blank" rel="noopener">媒體分享</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/news" target="_blank" rel="noopener">最新消息</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/velvet-feedback" target="_blank" rel="noopener">好評推薦</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/store-information" target="_blank" rel="noopener">門市資訊</a></li>
+            </ul>
+          </li>
+          <li><a href="https://www.velvet.com.tw/pages/new-year-enterprise" target="_blank" rel="noopener">2027新年企業專區</a></li>
+          <li><a href="https://www.velvet.com.tw/pages/new-year" target="_blank" rel="noopener">2027新篇章｜新年禮盒</a></li>
+          <li class="has-sub">
+            <a href="https://www.velvet.com.tw/pages/wedding-box" target="_blank" rel="noopener">喜餅禮盒</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-label="展開喜餅禮盒"></button>
+            <ul class="submenu">
+              <li><a href="https://www.velvet.com.tw/forms/weddinggift" target="_blank" rel="noopener">預約喜餅試吃</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/weddingbox-fierylove" target="_blank" rel="noopener">熾愛</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/weddingbox-brilliantlove" target="_blank" rel="noopener">綺戀</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/weddingbox-belovedpromise" target="_blank" rel="noopener">花約</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/weddingbox-eternallove" target="_blank" rel="noopener">花續</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/weddingbox-whitewedding" target="_blank" rel="noopener">純白婚禮</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/weddingbox-weddingvows" target="_blank" rel="noopener">嫣紅誓約</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/weddingbox-wemet" target="_blank" rel="noopener">邂逅</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/weddingbox-valiantpoppy" target="_blank" rel="noopener">罌粟紅</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/cake-flavor" target="_blank" rel="noopener">甜點總覽</a></li>
+            </ul>
+          </li>
+          <li class="has-sub">
+            <a href="https://www.velvet.com.tw/pages/full-mooncollections" target="_blank" rel="noopener">彌月禮盒</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-label="展開彌月禮盒"></button>
+            <ul class="submenu">
+              <li><a href="https://www.velvet.com.tw/forms/babyshower" target="_blank" rel="noopener">預約彌月試吃</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/gifting-babyshower" target="_blank" rel="noopener">限量彌月-插畫家聯名禮盒</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/babyshower-thestar-2" target="_blank" rel="noopener">星語寶寶Ｍ</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/babyshower-thestar-1" target="_blank" rel="noopener">星語寶寶Ｌ</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/babyshower-cake" target="_blank" rel="noopener">星語長條旅人蛋糕</a></li>
+            </ul>
+          </li>
+          <li><a href="https://www.velvet.com.tw/pages/order" target="_blank" rel="noopener">禮盒快速訂購</a></li>
+          <li class="has-sub">
+            <a href="https://www.velvet.com.tw/pages/enterprise-order" target="_blank" rel="noopener">企業合作專區</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-label="展開企業合作專區"></button>
+            <ul class="submenu">
+              <li><a href="https://www.velvet.com.tw/forms/enterpeiceprojectform" target="_blank" rel="noopener">企業諮詢表單</a></li>
+              <li><a href="https://www.velvet.com.tw/pages/brand-cooperation" target="_blank" rel="noopener">聯名合作案例</a></li>
+            </ul>
+          </li>
+          <li><a href="https://www.velvet.com.tw/pages/velvet-dacquoise" target="_blank" rel="noopener">達克瓦茲博物館</a></li>
+        </ul>
       </nav>
     </div>
   </header>
@@ -533,23 +610,61 @@
 
   </main>
 
-  <!-- ===== 頁尾 ===== -->
+  <!-- ===== 頁尾(照官網 https://www.velvet.com.tw/ 的頁尾:Company / Service / Contact 三欄 + 社群 + 版權) =====
+       文字與連結和官網相同;官網上有變動時,這裡要同步修改。
+       官網頁尾的付款方式圖示與幣別選單屬於購物功能,本站沒有放。 -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="footer-logo" href="#top">
-        <img src="images/logo-cream.png" width="461" height="600" loading="lazy" alt="法絨 Velvet Patisserie">
-      </a>
-      <nav class="footer-nav" aria-label="頁尾導覽">
-        <a href="#story">品牌故事</a>
-        <a href="#products">禮盒系列</a>
-        <a href="#contact">門市資訊</a>
-        <a href="https://www.velvet.com.tw/" target="_blank" rel="noopener">官方網站</a>
-      </nav>
-      <p class="legal">
-        <span>法絨有限公司</span><span>統一編號 83296802</span><span>食品業者登錄字號 E-183296802-00000-0</span>
-      </p>
-      <p class="copyright">© <span id="year">2026</span> Velvet Patisserie Ltd. All rights reserved.</p>
+    <div class="footer-main">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <p class="footer-title">Company</p>
+          <ul>
+            <li><a href="https://www.velvet.com.tw/pages/about" target="_blank" rel="noopener">關於法絨 About us</a></li>
+            <li><a href="https://www.velvet.com.tw/pages/blogger" target="_blank" rel="noopener">好評分享 5 star rating</a></li>
+            <li><a href="https://www.velvet.com.tw/pages/press" target="_blank" rel="noopener">媒體報導 Press</a></li>
+            <li><a href="https://www.velvet.com.tw/pages/velvet-feedback" target="_blank" rel="noopener">名人分享 Celebrity</a></li>
+            <li><a href="https://www.velvet.com.tw/pages/cooperation" target="_blank" rel="noopener">異業合作 Cooperation</a></li>
+            <li><a href="https://www.velvet.com.tw/blog/posts" target="_blank" rel="noopener">精選文章 Blog</a></li>
+            <li><a href="https://www.velvet.com.tw/pages/%E6%96%B0%E7%9A%84%E5%88%86%E9%A0%81-11" target="_blank" rel="noopener">SGS檢驗報告 Report</a></li>
+            <li><a href="https://www.velvet.com.tw/blog/posts/the-best-bride-cakes" target="_blank" rel="noopener">喜餅禮盒 Bride cake</a></li>
+            <li><a href="https://www.velvet.com.tw/blog/posts/full-month-biscuits" target="_blank" rel="noopener">彌月禮盒 Full Moon</a></li>
+            <li><a href="https://www.velvet.com.tw/blog/posts/moon-festival-gift-box" target="_blank" rel="noopener">中秋禮盒 Moon festival</a></li>
+            <li><a href="https://www.velvet.com.tw/blog/posts/new-year-gift-box" target="_blank" rel="noopener">新年禮盒 New year</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-title">Service</p>
+          <ul>
+            <li><a href="https://www.velvet.com.tw/pages/vip" target="_blank" rel="noopener">會員優惠 VIP</a></li>
+            <li><a href="https://www.velvet.com.tw/pages/sales-after-service" target="_blank" rel="noopener">售後服務 After-sales Service</a></li>
+            <li><a href="https://www.velvet.com.tw/pages/qa" target="_blank" rel="noopener">訂購常見問題 Q&amp;A</a></li>
+            <li><a href="https://www.velvet.com.tw/pages/privacy-policy" target="_blank" rel="noopener">隱私權政策 Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-title">Contact</p>
+          <p>法絨法式手工甜點/法絨有限公司<br>統一編號：83296802<br>食品業者登錄字號：E-183296802-00000-0</p>
+          <p>TEL / 02-27113373<br>ADD / 臺北市大安區建倫里仁愛路四段105巷5號<br>OPEN / 12:30-20:00 週二固定公休</p>
+          <p>TEL / 07-5527727<br>ADD / 高雄市鼓山區美術南二路33號<br>OPEN / 週一至週日 12:30-20:00</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/PatisserieVelvet" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><path fill="#fff" d="M13.4 20v-6.6h2.2l.35-2.6H13.4V9.2c0-.75.2-1.26 1.3-1.26H16V5.62A18 18 0 0 0 14.1 5.5c-1.9 0-3.2 1.16-3.2 3.3v1.97H8.8v2.6h2.1V20z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/patisserievelvet/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><rect x="5.5" y="5.5" width="13" height="13" rx="3.8" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="15.9" cy="8.1" r="0.9" fill="#fff"/></svg>
+            </a>
+            <a href="https://page.line.me/?accountId=vnm9519s" target="_blank" rel="noopener" aria-label="LINE">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><path fill="#fff" d="M12 5.2c-4.1 0-7.4 2.7-7.4 6 0 3 2.6 5.4 6.1 5.9.24.05.56.16.64.36.07.19.05.48.02.67l-.1.63c-.03.19-.15.73.64.4.8-.34 4.3-2.53 5.86-4.33 1.08-1.19 1.6-2.39 1.6-3.73 0-3.3-3.3-5.9-7.4-5.9z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-copyright">2016 © VELVET PATISSERIE LTD. ALL RIGHTS RESERVED.</p>
     </div>
+    <div class="footer-decor-bar" aria-hidden="true"></div>
   </footer>
 
   <!-- banner 往右甩鏡頭時的水平動態模糊(模糊量由 js/main.js 控制) -->

@@ -1,9 +1,9 @@
 /* =========================================================
    velvet 法絨|網站互動
-   - 手機版漢堡選單
-   - 捲動後頁首加陰影
+   - 手機版漢堡選單、子選單展開
+   - 公告列輪播、往下捲後頁首縮小
    - 區塊捲動淡入
-   - 頁尾自動顯示今年年份
+   - 主視覺捲動式 banner
    ========================================================= */
 (function () {
   'use strict';
@@ -15,7 +15,7 @@
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
 
-  /* ---------- 手機版選單 ---------- */
+  /* ---------- 手機版選單(漢堡選單) ---------- */
   function setNav(open) {
     header.classList.toggle('nav-open', open);
     toggle.setAttribute('aria-expanded', String(open));
@@ -38,9 +38,38 @@
     });
   }
 
-  /* ---------- 捲動後頁首加陰影 ---------- */
+  /* ---------- 子選單:點小箭頭展開/收起(桌機滑過也會展開) ---------- */
+  document.querySelectorAll('.sub-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var li = btn.closest('.has-sub');
+      var open = !li.classList.contains('is-open');
+      li.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  /* ---------- 公告列:幾則公告輪流出現 ---------- */
+  var notices = document.querySelectorAll('.announcement-item');
+  if (notices.length > 1) {
+    var noticeIndex = 0;
+    window.setInterval(function () {
+      var prev = notices[noticeIndex];
+      noticeIndex = (noticeIndex + 1) % notices.length;
+      var next = notices[noticeIndex];
+      prev.classList.remove('is-active');
+      prev.classList.add('is-leaving');
+      next.classList.remove('is-leaving');
+      next.classList.add('is-active');
+      window.setTimeout(function () { prev.classList.remove('is-leaving'); }, 600);
+    }, 4000);
+  }
+
+  /* ---------- 往下捲後頁首縮小(同官網) ----------
+     捲超過 40px 才縮小、回到最上方才放大,避免在臨界點來回跳 */
   function onScroll() {
-    header.classList.toggle('is-scrolled', window.scrollY > 8);
+    var y = window.scrollY;
+    if (y > 40) header.classList.add('is-collapsed');
+    else if (y < 4) header.classList.remove('is-collapsed');
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -351,8 +380,4 @@
     current = target = readTarget();
     draw(current);
   }
-
-  /* ---------- 頁尾年份 ---------- */
-  var year = document.getElementById('year');
-  if (year) year.textContent = new Date().getFullYear();
 })();
