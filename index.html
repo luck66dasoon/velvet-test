@@ -108,8 +108,9 @@
           </figcaption>
         </figure>
 
-        <!-- 5 店內全景 -->
-        <figure class="walk-scene" style="--fx:58%; --fy:40%; --mx:50%; --my:40%">
+        <!-- 5 店內全景(data-enter="turn":走進台北門市那一幕後往右轉,就看到這裡;
+             換幕時像往右甩鏡頭,水平動態模糊用最下方的 #pan-blur) -->
+        <figure class="walk-scene" data-enter="turn" style="--fx:58%; --fy:40%; --mx:50%; --my:40%">
           <picture>
             <source media="(max-width: 760px)" srcset="images/walk/05-m.webp" width="720" height="1280">
             <img src="images/walk/05.webp" width="1920" height="1080" alt="店內全景示意:沙發區與發光的拱形展示牆">
@@ -134,10 +135,10 @@
         <!-- 7~10 店內半空中的 3D 禮盒:一幕一款,往下捲換下一款
              - 每款依官網照片製作:正面貼圖 images/gift-*-front.webp 由官網照片拉正而成,
                盒子比例、側面與頂底顏色依照片設定(css/style.css 的 .gift--款式)。
-             - 背景沿用第 6 幕的拱形展示牆,固定在第 6 幕結束時的大小與焦點(data-scale、--fx/--fy),
-               加景深模糊(data-blur),換幕時背景不動、只換禮盒。
+             - 背景沿用第 6 幕的拱形展示牆,固定在第 6 幕停留結束時的大小與焦點(data-scale、--fx/--fy),
+               不加模糊,禮盒就像真的浮在店裡;換款時舊的放大衝過去、新的從遠處由小變大。
              - 旁邊的商品介紹卡,名稱取自官網。 -->
-        <figure class="walk-scene walk-gift" data-scale="1.44" data-blur="4"
+        <figure class="walk-scene walk-gift" data-scale="1.19"
                 style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
           <picture>
             <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
@@ -145,7 +146,6 @@
           </picture>
           <div class="gift3d gift--white" aria-hidden="true">
             <div class="gift-anchor">
-              <div class="gift-light"></div>
               <div class="gift-shadow"></div>
               <div class="gift-float">
                 <div class="gift-box">
@@ -173,7 +173,7 @@
           </figcaption>
         </figure>
 
-        <figure class="walk-scene walk-gift" data-scale="1.44" data-blur="4"
+        <figure class="walk-scene walk-gift" data-scale="1.19"
                 style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
           <picture>
             <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
@@ -181,7 +181,6 @@
           </picture>
           <div class="gift3d gift--vows" aria-hidden="true">
             <div class="gift-anchor">
-              <div class="gift-light"></div>
               <div class="gift-shadow"></div>
               <div class="gift-float">
                 <div class="gift-box">
@@ -209,7 +208,7 @@
           </figcaption>
         </figure>
 
-        <figure class="walk-scene walk-gift" data-scale="1.44" data-blur="4"
+        <figure class="walk-scene walk-gift" data-scale="1.19"
                 style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
           <picture>
             <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
@@ -217,7 +216,6 @@
           </picture>
           <div class="gift3d gift--huaxu" aria-hidden="true">
             <div class="gift-anchor">
-              <div class="gift-light"></div>
               <div class="gift-shadow"></div>
               <div class="gift-float">
                 <div class="gift-box">
@@ -245,7 +243,7 @@
           </figcaption>
         </figure>
 
-        <figure class="walk-scene walk-gift" data-scale="1.44" data-blur="4"
+        <figure class="walk-scene walk-gift" data-scale="1.19"
                 style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
           <picture>
             <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
@@ -253,7 +251,6 @@
           </picture>
           <div class="gift3d gift--newyear" aria-hidden="true">
             <div class="gift-anchor">
-              <div class="gift-light"></div>
               <div class="gift-shadow"></div>
               <div class="gift-float">
                 <div class="gift-box">
@@ -551,6 +548,13 @@
       <p class="copyright">© <span id="year">2026</span> Velvet Patisserie Ltd. All rights reserved.</p>
     </div>
   </footer>
+
+  <!-- banner 往右甩鏡頭時的水平動態模糊(模糊量由 js/main.js 控制) -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+    <filter id="pan-blur" x="-30%" y="0" width="160%" height="100%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="0 0" />
+    </filter>
+  </svg>
 
   <script src="js/main.js"></script>
 </body>

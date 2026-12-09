@@ -69,16 +69,13 @@
   });
 
   /* ---------- 主視覺:跟著捲動「走進法絨」 ----------
-     捲動進度 0 → 1 對應到第 1 幕 → 最後一幕:
-     - 目前這一幕慢慢放大(往 --fx/--fy 焦點推進),像鏡頭往前走;
-     - 快到下一幕時,下一幕從上層淡入;
-     - 開場文字在一開始捲動時淡出,之後每一幕顯示自己的說明。
-     節奏「忽快忽慢」:
-     - 每一幕在說明文字出現時幾乎停住,換幕時加速衝過去;
-     - 換幕時畫面帶動態模糊、放大加速,像往前走了一大步;
-     - 畫面追著捲動位置「滑」過去,有一點慣性,不會一格一格跳。
+     捲動進度 0 → 1 對應到第 1 幕 → 最後一幕。換幕不用淡入淡出,而是「放大穿越」:
+     - 停留:目前這一幕慢慢往 --fx/--fy 焦點推進(說明文字在這時出現,速度最慢);
+     - 穿越:接著加速放大、衝向鏡頭並消失,露出疊在後面的下一幕;
+     - 下一幕在被露出的同時就開始慢慢推進,動作不中斷,像一路往前走。
+     節奏「忽快忽慢」:停留時幾乎停住、穿越時加速;畫面帶慣性滑動,不會一格一格跳。
      走到拱形展示牆後,接著是店內半空中的 3D 禮盒,一幕一款:
-     自己慢慢轉、往下捲會多轉,換幕時舊的往左上飛走、新的從右下飛進來。 */
+     自己慢慢轉、往下捲會多轉;換款時舊的放大衝過去,新的從遠處由小變大浮過來。 */
   var walk = document.querySelector('.walk');
   if (walk) {
     var stage = walk.querySelector('.walk-stage');
@@ -88,10 +85,11 @@
     var progress = walk.querySelector('.walk-progress');
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     var N = scenes.length;
-    var FADE = 0.35;      // 下一幕提前多少開始淡入(以「一幕」為單位)
-    var ZOOM = 0.4;       // 每一幕預設放大多少(可在 figure 加 data-zoom 個別調整)
+    var FADE = 0.35;      // 穿越到下一幕佔一幕的多少(以「一幕」為單位)
+    var ZOOM = 0.15;      // 停留時慢慢推進多少(可在 figure 加 data-zoom 個別調整)
+    var FLY = 1.2;        // 穿越時再放大多少(越大衝得越猛)
     var BASE = 1.04;      // 圖片基本放大,模糊時邊緣才不會露白
-    var BLUR = 10;        // 換幕時最多模糊幾 px(0 = 不模糊)
+    var BLUR = 8;         // 穿越時的動態模糊最多幾 px(0 = 不模糊)
     var HOLD = 0.6;       // 最後一幕額外停留的長度
     var RHYTHM = 0.96;    // 快慢差距:0 = 等速,越接近 1 停留越明顯、換幕越快(不可 ≥ 1)
     var REST = 0.33;      // 每一幕在哪個位置最慢(配合說明文字出現的時間點)
@@ -114,11 +112,19 @@
       var z = parseFloat(s.getAttribute('data-zoom'));
       return isNaN(z) ? ZOOM : z;
     });
-    // data-scale:背景固定放大倍率(不隨捲動推進),用在接續上一幕畫面的禮盒幕
+    // data-scale:背景固定放大倍率(停留時不推進),用在接續上一幕畫面的禮盒幕
     var fixedScale = scenes.map(function (s) { return parseFloat(s.getAttribute('data-scale')) || 0; });
-    // 每一幕的背景照片,以及固定的景深模糊(figure 上的 data-blur,單位 px)
+    // 每一幕的背景照片
     var imgs = scenes.map(function (s) { return s.querySelector('picture img'); });
-    var depthBlur = scenes.map(function (s) { return parseFloat(s.getAttribute('data-blur')) || 0; });
+    // data-enter="turn":走進上一幕後「往右轉」就看到這一幕(不放大穿越,改成往右甩鏡頭)
+    var turnIn = scenes.map(function (s) { return s.getAttribute('data-enter') === 'turn'; });
+    var PAN_BLUR = 40;    // 甩鏡頭時水平動態模糊最多幾 px
+    var panBlur = document.querySelector('#pan-blur feGaussianBlur');
+    // 和下一幕用同一張背景(禮盒幕之間):換幕時背景不動,只換禮盒
+    var sameBgNext = imgs.map(function (img, i) {
+      var next = imgs[i + 1];
+      return !!(img && next && img.getAttribute('src') === next.getAttribute('src'));
+    });
 
     var clamp = function (v, min, max) { return Math.min(max, Math.max(min, v)); };
 
@@ -165,14 +171,14 @@
       gifts.forEach(function (g) {
         var i = g.index;
         var enter = clamp((pos - (i - FADE)) / FADE, 0, 1);                 // 進場進度
-        var leave = i < N - 1 ? clamp((pos - (i + 1 - FADE)) / FADE, 0, 1) : 0; // 被下一幕取代的進度
+        var leave = i < N - 1 ? clamp((pos - (i + 1 - FADE)) / FADE, 0, 1) : 0; // 離場進度
         g.scroll = Math.max(0, pos - (i - FADE)) * GIFT_SCROLL;
-        // 進場:從右下方飛進來、由小變大;退場:往左上飛走、縮小
-        var x = (1 - enter) * 220 - leave * 260;
-        var y = (1 - enter) * 120 - leave * 160;
-        var s = (0.55 + 0.45 * enter) * (1 - 0.35 * leave);
+        // 進場:從遠處由小變大浮過來(先快後慢);離場:加速放大、衝向鏡頭
+        var come = 1 - Math.pow(1 - enter, 3);
+        var s = (0.12 + 0.88 * come) * (1 + 2.4 * leave * leave);
+        var y = (1 - come) * -40;
         g.anchor.style.transform =
-          'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
+          'translateY(' + y.toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
         g.shown = inView && enter > 0.01 && leave < 1;
       });
       if (!giftLoop && gifts.some(function (g) { return g.shown; })) {
@@ -197,25 +203,43 @@
       var pos = rhythm(raw);
       var still = reduceMotion.matches;
 
+      var smooth = function (x) { return x * x * (3 - 2 * x); }; // 起步、收尾都柔和
+      var panAmount = 0;                 // 往右轉頭的進度(用來決定水平動態模糊)
       scenes.forEach(function (scene, i) {
-        // 淡入:第 i 幕在 pos 到達 i-FADE 時開始出現,到 i 時完全不透明
-        var opacity = i === 0 ? 1 : clamp((pos - (i - FADE)) / FADE, 0, 1);
-        // 放大:從開始淡入到下一幕蓋過它為止,持續推進
-        var start = i === 0 ? 0 : i - FADE;   // 第一幕從原尺寸開始
-        var t = clamp((pos - start) / (i + 1 - start), 0, 1);
-        // 被下一幕蓋過的程度;完全蓋住就隱藏,省下繪製(尤其是模糊)的效能
-        var covered = i < N - 1 ? clamp((pos - (i + 1 - FADE)) / FADE, 0, 1) : 0;
-        scene.style.opacity = opacity;
-        scene.style.zIndex = i + 1;
-        scene.style.visibility = covered >= 1 ? 'hidden' : 'visible';
+        // 前面的幕疊在上層;每一幕穿越(放大衝走)後,露出下面的下一幕
+        var leave = i < N - 1 ? clamp((pos - (i + 1 - FADE)) / FADE, 0, 1) : 0;
+        var rush = leave * leave;                         // 先慢後快,越衝越快
+        // 停留推進:從上一幕開始穿越、這一幕被露出時就開始慢慢推進
+        var start = i === 0 ? 0 : i - FADE;
+        var hold = clamp((pos - start) / (i + 1 - FADE - start), 0, 1);
+        var turnThis = turnIn[i] && !still;                 // 這一幕是「右轉」之後看到的畫面
+        var turnNext = i < N - 1 && turnIn[i + 1] && !still; // 走進這一幕後要往右轉
+        var arrive = clamp((pos - (i - FADE)) / FADE, 0, 1);
+        // 穿越後段才變透明,前段是純放大;右轉時兩張都保持不透明
+        var opacity = still ? 1 - leave
+          : turnNext ? 1 : 1 - clamp((leave - 0.35) / 0.65, 0, 1);
+        scene.style.opacity = opacity.toFixed(3);
+        scene.style.zIndex = N - i;
+        // 右轉:像拿著相機往右甩鏡頭,這一張往左滑出、下一張從右邊接上(中間靠動態模糊連起來)
+        var shift = turnThis && arrive < 1 ? (1 - smooth(arrive)) * 100
+          : turnNext && leave > 0 ? -smooth(leave) * 100 : 0;
+        scene.style.transform = shift ? 'translateX(' + shift.toFixed(2) + '%)' : '';
+        scene.style.filter = shift ? 'url(#pan-blur)' : '';
+        if (turnThis && arrive > 0 && arrive < 1) panAmount = arrive;
+        // 還沒輪到(被上一幕完全擋住)或已經穿越完的幕隱藏,省效能
+        var waiting = i > 0 && pos < i - FADE - 0.02;
+        scene.style.visibility = waiting || leave >= 1 ? 'hidden' : 'visible';
+
         var img = imgs[i];
         if (img) {
-          var scale = fixedScale[i] && !still ? fixedScale[i] : BASE + (still ? 0 : zooms[i]) * t;
+          // 同一張背景的禮盒幕之間背景不動;要右轉時不放大穿越,只再往前走一點
+          var flyThis = !still && !sameBgNext[i] && !turnNext;
+          var scale = still ? BASE
+            : (fixedScale[i] || BASE + zooms[i] * hold) +
+              (flyThis ? FLY * rush : turnNext ? 0.12 * smooth(leave) : 0);
           img.style.transform = 'scale(' + scale.toFixed(4) + ')';
-          // 動態模糊:剛淡入的這一幕、以及正被下一幕蓋過的這一幕
-          var blur = still || covered >= 1 ? 0 : (1 - opacity) * BLUR + covered * BLUR * 0.6;
-          blur = Math.max(blur, depthBlur[i]);
-          img.style.filter = blur > 0.2 ? 'blur(' + blur.toFixed(1) + 'px)' : '';
+          var blur = flyThis ? leave * BLUR : 0;          // 衝過去時帶一點動態模糊
+          img.style.filter = blur > 0.3 ? 'blur(' + blur.toFixed(1) + 'px)' : '';
         }
 
         var cap = scene.querySelector('figcaption');
@@ -229,6 +253,12 @@
           cap.style.visibility = c > 0.02 ? 'visible' : 'hidden';
         }
       });
+
+      // 甩鏡頭的水平動態模糊:轉到一半最糊,兩張的接縫就被抹開
+      if (panBlur) {
+        var smear = Math.sin(Math.PI * panAmount) * PAN_BLUR;
+        panBlur.setAttribute('stdDeviation', smear.toFixed(1) + ' 0');
+      }
 
       var introAlpha = clamp(1 - pos / 0.45, 0, 1);
       intro.style.opacity = introAlpha;

@@ -31,7 +31,6 @@
   --box-huaxu-side: #dcc3b8;
   --box-newyear-face: #ec5a22;  /* 新年禮盒:橘紅盒面 */
   --box-newyear-side: #a50c05;
-  --gift-light: 255, 226, 190;  /* 禮盒周圍暖光(RGB) */
 
   /* 待補標記 */
   --todo-bg: #fbe7c6;
@@ -395,6 +394,7 @@ button:focus-visible {
   inset: 0;
   margin: 0;
   opacity: 0;
+  overflow: hidden;   /* 放大的照片不超出畫面(轉彎時才不會露出多餘的邊) */
 }
 
 .walk-scene:first-child {
@@ -532,12 +532,9 @@ button:focus-visible {
      --k 大小倍率、--ratio 盒高 ÷ 盒寬、--depth 盒厚 ÷ 盒寬、--tex 正面貼圖、
      --face 盒面、--side 側面、--edge 頂底、--ribbon 緞帶(沒有就 transparent)、
      --rib-x1/x2 直向緞帶位置、--rib-y1/y2 橫向緞帶位置、--foil 背面燙金框 */
-/* 店內背景稍微壓暗,禮盒才跳得出來 */
+/* 禮盒幕:背景保持清楚,只在左側輕輕壓暗,讓商品卡好讀 */
 .walk-gift::after {
-  background:
-    radial-gradient(ellipse 40% 50% at 62% 42%, rgba(40, 26, 18, 0) 0%, rgba(40, 26, 18, 0.35) 100%),
-    linear-gradient(to top, rgba(40, 26, 18, 0.6) 0%, rgba(40, 26, 18, 0.1) 50%, rgba(40, 26, 18, 0) 75%),
-    linear-gradient(to right, rgba(40, 26, 18, 0.45) 0%, rgba(40, 26, 18, 0.15) 40%, rgba(40, 26, 18, 0) 65%);
+  background: linear-gradient(to right, rgba(40, 26, 18, 0.3) 0%, rgba(40, 26, 18, 0.08) 40%, rgba(40, 26, 18, 0) 60%);
 }
 
 .gift--white {
@@ -613,26 +610,15 @@ button:focus-visible {
   will-change: transform;
 }
 
-/* 禮盒後方的暖光,像被店內燈光照亮、微微發光 */
-.gift-light {
-  position: absolute;
-  left: calc(var(--hh) * -0.95);
-  top: calc(var(--hh) * -0.95);
-  width: calc(var(--hh) * 1.9);
-  height: calc(var(--hh) * 1.9);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(var(--gift-light), 0.55), rgba(var(--gift-light), 0));
-  transform: translateZ(calc(var(--hh) * -0.8));
-}
-
+/* 懸空的禮盒在下方遠處投下一片淡淡的影子(離得越高越淡、越散) */
 .gift-shadow {
   position: absolute;
-  left: calc(var(--w) * -0.75);
-  top: calc(var(--hh) * 0.62);
-  width: calc(var(--w) * 1.5);
-  height: calc(var(--w) * 0.3);
+  left: calc(var(--w) * -0.8);
+  top: calc(var(--hh) * 0.95);
+  width: calc(var(--w) * 1.6);
+  height: calc(var(--w) * 0.28);
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(15, 8, 4, 0.55), rgba(15, 8, 4, 0));
+  background: radial-gradient(closest-side, rgba(40, 22, 12, 0.32), rgba(40, 22, 12, 0));
   animation: gift-shadow 4.2s ease-in-out infinite;
 }
 
@@ -1435,9 +1421,7 @@ button:focus-visible {
   }
 
   .walk-gift::after {
-    background:
-      radial-gradient(ellipse 60% 35% at 50% 34%, rgba(40, 26, 18, 0) 0%, rgba(40, 26, 18, 0.35) 100%),
-      linear-gradient(to top, rgba(40, 26, 18, 0.7) 0%, rgba(40, 26, 18, 0.12) 50%, rgba(40, 26, 18, 0) 75%);
+    background: none;
   }
 
   /* 手機版:禮盒在上,商品卡(照片在左、文字在右)貼在下方 */
