@@ -17,6 +17,22 @@
   --line: #e2d3c1;         /* 分隔線 */
   --white: #fffaf4;
 
+  /* 主視覺 3D 禮盒配色(取自官網禮盒照片) */
+  --box-white-face: #efe3d5;    /* 純白婚禮:米白盒面 */
+  --box-white-edge: #664630;    /*           頂底咖啡色 */
+  --box-white-ribbon: #cdb68f;  /*           香檳金緞帶 */
+  --box-white-foil: #b98a6a;    /*           玫瑰金燙金 */
+  --box-vows-face: #b0222c;     /* 嫣紅誓約:紅色盒面 */
+  --box-vows-side: #8e1820;
+  --box-vows-edge: #6a1410;
+  --box-vows-ribbon: #7a1420;   /*           酒紅緞帶 */
+  --box-vows-foil: #d4a55c;     /*           金色燙金 */
+  --box-huaxu-face: #efd2c4;    /* 花續:粉色盒面 */
+  --box-huaxu-side: #dcc3b8;
+  --box-newyear-face: #ec5a22;  /* 新年禮盒:橘紅盒面 */
+  --box-newyear-side: #a50c05;
+  --gift-light: 255, 226, 190;  /* 禮盒周圍暖光(RGB) */
+
   /* 待補標記 */
   --todo-bg: #fbe7c6;
   --todo-ink: #8a4b14;
@@ -349,7 +365,7 @@ button:focus-visible {
    往下捲時由 js/main.js 依捲動進度切換場景、放大推進。
    場景數量改變時,把 --scenes 改成新的數量即可。 */
 .walk {
-  --scenes: 9;
+  --scenes: 12;
   --stage-h: calc(100vh - var(--header-h));
   position: relative;
   background: var(--cocoa);
@@ -391,13 +407,13 @@ button:focus-visible {
   height: 100%;
 }
 
-.walk-scene img {
+.walk-scene picture img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: var(--fx, 50%) var(--fy, 50%);
   transform-origin: var(--fx, 50%) var(--fy, 50%);
-  will-change: transform;
+  will-change: transform, filter;
 }
 
 /* 每一幕都蓋一層漸層,讓白色文字看得清楚 */
@@ -507,6 +523,274 @@ button:focus-visible {
 
 .walk-scene figcaption .btn {
   margin-top: 1.5rem;
+}
+
+/* ---------- 店內半空中旋轉的 3D 禮盒(一幕一款) ----------
+   每款依官網照片製作:正面用官網照片拉正的貼圖,比例、側面與頂底顏色依照片設定。
+   盒子用 6 個面拼成(CSS 3D),旋轉、進出場與明暗由 js/main.js 控制。
+   每款的設定(.gift--款式):
+     --k 大小倍率、--ratio 盒高 ÷ 盒寬、--depth 盒厚 ÷ 盒寬、--tex 正面貼圖、
+     --face 盒面、--side 側面、--edge 頂底、--ribbon 緞帶(沒有就 transparent)、
+     --rib-x1/x2 直向緞帶位置、--rib-y1/y2 橫向緞帶位置、--foil 背面燙金框 */
+/* 店內背景稍微壓暗,禮盒才跳得出來 */
+.walk-gift::after {
+  background:
+    radial-gradient(ellipse 40% 50% at 62% 42%, rgba(40, 26, 18, 0) 0%, rgba(40, 26, 18, 0.35) 100%),
+    linear-gradient(to top, rgba(40, 26, 18, 0.6) 0%, rgba(40, 26, 18, 0.1) 50%, rgba(40, 26, 18, 0) 75%),
+    linear-gradient(to right, rgba(40, 26, 18, 0.45) 0%, rgba(40, 26, 18, 0.15) 40%, rgba(40, 26, 18, 0) 65%);
+}
+
+.gift--white {
+  --ratio: 1.41;
+  --depth: 0.22;
+  --tex: url("../images/gift-white-front.webp");
+  --face: var(--box-white-face);
+  --side: var(--box-white-face);
+  --edge: var(--box-white-edge);
+  --ribbon: var(--box-white-ribbon);
+  --foil: var(--box-white-foil);
+  --rib-x1: 15%;
+  --rib-x2: 21%;
+  --rib-y1: 16.5%;
+  --rib-y2: 21.5%;
+}
+
+.gift--vows {
+  --ratio: 1.49;
+  --depth: 0.22;
+  --tex: url("../images/gift-vows-front.webp");
+  --face: var(--box-vows-face);
+  --side: var(--box-vows-side);
+  --edge: var(--box-vows-edge);
+  --ribbon: var(--box-vows-ribbon);
+  --foil: var(--box-vows-foil);
+  --rib-x1: 18%;
+  --rib-x2: 24%;
+  --rib-y1: 19%;
+  --rib-y2: 25%;
+}
+
+.gift--huaxu {
+  --k: 1.45;
+  --ratio: 0.93;
+  --depth: 0.12;
+  --tex: url("../images/gift-huaxu-front.webp");
+  --face: var(--box-huaxu-face);
+  --side: var(--box-huaxu-side);
+  --edge: var(--box-huaxu-side);
+}
+
+.gift--newyear {
+  --k: 1.25;
+  --ratio: 1.11;
+  --depth: 0.38;
+  --tex: url("../images/gift-newyear-front.webp");
+  --face: var(--box-newyear-face);
+  --side: var(--box-newyear-side);
+  --edge: var(--box-newyear-side);
+}
+
+.gift3d {
+  --base: min(17vw, 220px);
+  --w: calc(var(--base) * var(--k, 1));
+  --hh: calc(var(--w) * var(--ratio, 1.41));
+  --d: calc(var(--w) * var(--depth, 0.22));
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  perspective: 1200px;
+  perspective-origin: 62% 42%;
+  pointer-events: none;
+}
+
+.gift-anchor {
+  position: absolute;
+  left: 62%;
+  top: 42%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* 禮盒後方的暖光,像被店內燈光照亮、微微發光 */
+.gift-light {
+  position: absolute;
+  left: calc(var(--hh) * -0.95);
+  top: calc(var(--hh) * -0.95);
+  width: calc(var(--hh) * 1.9);
+  height: calc(var(--hh) * 1.9);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--gift-light), 0.55), rgba(var(--gift-light), 0));
+  transform: translateZ(calc(var(--hh) * -0.8));
+}
+
+.gift-shadow {
+  position: absolute;
+  left: calc(var(--w) * -0.75);
+  top: calc(var(--hh) * 0.62);
+  width: calc(var(--w) * 1.5);
+  height: calc(var(--w) * 0.3);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(15, 8, 4, 0.55), rgba(15, 8, 4, 0));
+  animation: gift-shadow 4.2s ease-in-out infinite;
+}
+
+.gift-float {
+  transform-style: preserve-3d;
+  animation: gift-float 4.2s ease-in-out infinite;
+}
+
+.gift-box {
+  transform-style: preserve-3d;
+  transform: rotateX(-10deg) rotateY(-30deg);
+}
+
+/* 每一面先設成「正面大小」,置中;側面、頂底再各自改尺寸 */
+.gift-face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  height: var(--hh);
+  margin-left: calc(var(--w) / -2);
+  margin-top: calc(var(--hh) / -2);
+  background-color: var(--face);
+  box-shadow: inset 0 0 0 1px rgba(60, 30, 15, 0.12);
+}
+
+/* 每一面依角度變暗(--shade 由 JS 設定) */
+.gift-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #2a170e;
+  opacity: var(--shade, 0);
+}
+
+/* 正面:官網照片拉正的貼圖 */
+.gift-front {
+  transform: translateZ(calc(var(--d) / 2));
+  background: var(--tex) center / 100% 100% no-repeat, var(--face);
+}
+
+/* 背面:盒面色 + 燙金細框 + 緞帶(左右與正面相反) */
+.gift-back {
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+  background:
+    linear-gradient(90deg, transparent calc(100% - var(--rib-x2, 0%)), var(--ribbon, transparent) calc(100% - var(--rib-x2, 0%)) calc(100% - var(--rib-x1, 0%)), transparent calc(100% - var(--rib-x1, 0%))),
+    linear-gradient(180deg, transparent var(--rib-y1, 0%), var(--ribbon, transparent) var(--rib-y1, 0%) var(--rib-y2, 0%), transparent var(--rib-y2, 0%)),
+    var(--face);
+  outline: 1px solid var(--foil, transparent);
+  outline-offset: calc(var(--w) * -0.06);
+}
+
+/* 左右側面:窄長條,橫向緞帶繞過來 */
+.gift-right,
+.gift-left {
+  width: var(--d);
+  margin-left: calc(var(--d) / -2);
+  background:
+    linear-gradient(180deg, transparent var(--rib-y1, 0%), var(--ribbon, transparent) var(--rib-y1, 0%) var(--rib-y2, 0%), transparent var(--rib-y2, 0%)),
+    var(--side);
+}
+
+.gift-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.gift-left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+
+/* 頂面與底面:直向緞帶經過(位置對齊正面的直向緞帶) */
+.gift-top,
+.gift-bottom {
+  height: var(--d);
+  margin-top: calc(var(--d) / -2);
+  background:
+    linear-gradient(90deg, transparent var(--rib-x1, 0%), var(--ribbon, transparent) var(--rib-x1, 0%) var(--rib-x2, 0%), transparent var(--rib-x2, 0%)),
+    var(--edge);
+}
+
+.gift-top { transform: rotateX(90deg) translateZ(calc(var(--hh) / 2)); }
+.gift-bottom { transform: rotateX(-90deg) translateZ(calc(var(--hh) / 2)); }
+
+/* 禮盒旁的商品介紹卡 */
+.walk-scene .gift-caption {
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+.walk-scene .gift-caption .container {
+  width: 100%;
+}
+
+.walk-scene .gift-info {
+  max-width: 320px;
+  padding: 16px 16px 20px;
+  border-radius: 14px;
+  background: rgba(255, 250, 244, 0.94);
+  box-shadow: 0 20px 50px rgba(20, 10, 5, 0.35);
+  color: var(--ink);
+}
+
+/* 卡片上方的官網實拍照 */
+.gift-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.walk-scene .gift-info .eyebrow {
+  color: var(--caramel);
+  padding: 0 6px;
+}
+
+.walk-scene .gift-info h2 {
+  color: var(--cocoa);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  margin-bottom: 0.1rem;
+  padding: 0 6px;
+}
+
+.walk-scene .gift-info .gift-en {
+  font-family: var(--font-latin);
+  font-size: 0.9rem;
+  letter-spacing: 0.22em;
+  color: var(--caramel-dark);
+  margin-bottom: 0.6rem;
+  padding: 0 6px;
+}
+
+.walk-scene .gift-info .gift-desc {
+  color: var(--muted);
+  font-size: 0.92rem;
+  padding: 0 6px;
+}
+
+.gift-more {
+  padding: 0 6px;
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--caramel-dark);
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.gift-more:hover {
+  color: var(--caramel);
+}
+
+@keyframes gift-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(calc(var(--hh) * -0.05)); }
+}
+
+@keyframes gift-shadow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.82); opacity: 0.65; }
 }
 
 /* 右側進度點 */
@@ -991,7 +1275,9 @@ button:focus-visible {
     transition: none;
   }
 
-  .walk-hint .mouse::after {
+  .walk-hint .mouse::after,
+  .gift-float,
+  .gift-shadow {
     animation: none;
   }
 }
@@ -1143,9 +1429,65 @@ button:focus-visible {
     right: 10px;
   }
 
-  .walk-scene img {
+  .walk-scene picture img {
     object-position: var(--mx, 50%) var(--my, 50%);
     transform-origin: var(--mx, 50%) var(--my, 50%);
+  }
+
+  .walk-gift::after {
+    background:
+      radial-gradient(ellipse 60% 35% at 50% 34%, rgba(40, 26, 18, 0) 0%, rgba(40, 26, 18, 0.35) 100%),
+      linear-gradient(to top, rgba(40, 26, 18, 0.7) 0%, rgba(40, 26, 18, 0.12) 50%, rgba(40, 26, 18, 0) 75%);
+  }
+
+  /* 手機版:禮盒在上,商品卡(照片在左、文字在右)貼在下方 */
+  .gift3d {
+    --base: min(34vw, 150px);
+    perspective-origin: 50% 34%;
+  }
+
+  .gift-anchor {
+    left: 50%;
+    top: 34%;
+  }
+
+  .walk-scene .gift-caption {
+    top: auto;
+    bottom: 16px;
+  }
+
+  .walk-scene .gift-info {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    column-gap: 10px;
+    align-items: start;
+    max-width: none;
+    padding: 12px 12px 14px;
+    margin-right: 14px;   /* 讓出右側進度點 */
+  }
+
+  .gift-photo {
+    grid-row: 1 / span 5;
+    aspect-ratio: 1;
+    margin-bottom: 0;
+  }
+
+  .walk-scene .gift-info h2 {
+    font-size: 1.3rem;
+  }
+
+  .walk-scene .gift-info .gift-en {
+    font-size: 0.8rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .walk-scene .gift-info .gift-desc {
+    font-size: 0.82rem;
+  }
+
+  .gift-more {
+    margin-top: 6px;
+    font-size: 0.85rem;
   }
 
   .story-inner,

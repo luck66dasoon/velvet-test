@@ -56,7 +56,9 @@
            同步修改 css/style.css 裡 .walk 的 --scenes。
          - 圖片放在 images/walk/:01.webp(桌機 16:9)、01-m.webp(手機 9:16)……
          - --fx / --fy:畫面放大時「往哪裡推進」的焦點(桌機);--mx / --my 為手機版。
-         - 第 1~7 幕(走進店內的過程)為 AI 生成的示意圖;第 8、9 幕為官網實拍商品照。 -->
+         - 第 1~6 幕(走進店內的過程)為 AI 生成的示意圖;
+           第 7~10 幕是店內半空中旋轉的 3D 禮盒,依官網照片製作(樣式在 css/style.css 的 .gift3d);
+           第 11、12 幕為官網實拍商品照。 -->
     <section class="walk" id="walk" aria-label="走進法絨:從門市外觀到店內與甜點">
       <div class="walk-stage">
 
@@ -124,27 +126,162 @@
             <div class="container">
               <p class="eyebrow">Gift Boxes</p>
               <h2>禮盒陳列</h2>
-              <p>喜餅、彌月與新年禮盒。</p>
+              <p>拱形展示牆上的禮盒與甜點。</p>
             </div>
           </figcaption>
         </figure>
 
-        <!-- 7 展示台上的禮盒 -->
-        <figure class="walk-scene" style="--fx:68%; --fy:52%; --mx:50%; --my:52%">
+        <!-- 7~10 店內半空中的 3D 禮盒:一幕一款,往下捲換下一款
+             - 每款依官網照片製作:正面貼圖 images/gift-*-front.webp 由官網照片拉正而成,
+               盒子比例、側面與頂底顏色依照片設定(css/style.css 的 .gift--款式)。
+             - 背景沿用第 6 幕的拱形展示牆,固定在第 6 幕結束時的大小與焦點(data-scale、--fx/--fy),
+               加景深模糊(data-blur),換幕時背景不動、只換禮盒。
+             - 旁邊的商品介紹卡,名稱取自官網。 -->
+        <figure class="walk-scene walk-gift" data-scale="1.44" data-blur="4"
+                style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
           <picture>
-            <source media="(max-width: 760px)" srcset="images/walk/07-m.webp" width="720" height="1280">
-            <img src="images/walk/07.webp" width="1920" height="1080" alt="展示台示意:花卉圖案禮盒、乾燥花與香氛蠟燭">
+            <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
+            <img src="images/walk/06.webp" width="1920" height="1080" alt="" loading="lazy">
           </picture>
-          <figcaption>
+          <div class="gift3d gift--white" aria-hidden="true">
+            <div class="gift-anchor">
+              <div class="gift-light"></div>
+              <div class="gift-shadow"></div>
+              <div class="gift-float">
+                <div class="gift-box">
+                  <div class="gift-face gift-front"></div>
+                  <div class="gift-face gift-right"></div>
+                  <div class="gift-face gift-back"></div>
+                  <div class="gift-face gift-left"></div>
+                  <div class="gift-face gift-top"></div>
+                  <div class="gift-face gift-bottom"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="gift-caption">
             <div class="container">
-              <p class="eyebrow">Wedding</p>
-              <h2>喜餅禮盒</h2>
-              <p>多款系列,提供預約喜餅試吃。</p>
+              <div class="gift-info">
+                <img class="gift-photo" src="images/wedding-white.webp" alt="純白婚禮喜餅禮盒實拍" width="800" height="600" loading="lazy">
+                <p class="eyebrow">Wedding · 01 / 04</p>
+                <h2>純白婚禮</h2>
+                <p class="gift-en">WHITE WEDDING</p>
+                <p class="gift-desc">喜餅禮盒,提供預約喜餅試吃。</p>
+                <a class="gift-more" href="#products">看喜餅系列 →</a>
+              </div>
             </div>
           </figcaption>
         </figure>
 
-        <!-- 8 商品:旅人蛋糕(官網實拍) -->
+        <figure class="walk-scene walk-gift" data-scale="1.44" data-blur="4"
+                style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
+          <picture>
+            <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
+            <img src="images/walk/06.webp" width="1920" height="1080" alt="" loading="lazy">
+          </picture>
+          <div class="gift3d gift--vows" aria-hidden="true">
+            <div class="gift-anchor">
+              <div class="gift-light"></div>
+              <div class="gift-shadow"></div>
+              <div class="gift-float">
+                <div class="gift-box">
+                  <div class="gift-face gift-front"></div>
+                  <div class="gift-face gift-right"></div>
+                  <div class="gift-face gift-back"></div>
+                  <div class="gift-face gift-left"></div>
+                  <div class="gift-face gift-top"></div>
+                  <div class="gift-face gift-bottom"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="gift-caption">
+            <div class="container">
+              <div class="gift-info">
+                <img class="gift-photo" src="images/wedding-vows.webp" alt="嫣紅誓約喜餅禮盒實拍" width="800" height="600" loading="lazy">
+                <p class="eyebrow">Wedding · 02 / 04</p>
+                <h2>嫣紅誓約</h2>
+                <p class="gift-en">WEDDING VOWS</p>
+                <p class="gift-desc">喜餅禮盒,提供預約喜餅試吃。</p>
+                <a class="gift-more" href="#products">看喜餅系列 →</a>
+              </div>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="walk-scene walk-gift" data-scale="1.44" data-blur="4"
+                style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
+          <picture>
+            <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
+            <img src="images/walk/06.webp" width="1920" height="1080" alt="" loading="lazy">
+          </picture>
+          <div class="gift3d gift--huaxu" aria-hidden="true">
+            <div class="gift-anchor">
+              <div class="gift-light"></div>
+              <div class="gift-shadow"></div>
+              <div class="gift-float">
+                <div class="gift-box">
+                  <div class="gift-face gift-front"></div>
+                  <div class="gift-face gift-right"></div>
+                  <div class="gift-face gift-back"></div>
+                  <div class="gift-face gift-left"></div>
+                  <div class="gift-face gift-top"></div>
+                  <div class="gift-face gift-bottom"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="gift-caption">
+            <div class="container">
+              <div class="gift-info">
+                <img class="gift-photo" src="images/wedding-huaxu.webp" alt="花續喜餅禮盒實拍" width="800" height="600" loading="lazy">
+                <p class="eyebrow">Wedding · 03 / 04</p>
+                <h2>花續</h2>
+                <p class="gift-en">ETERNAL LOVE</p>
+                <p class="gift-desc">喜餅禮盒,提供預約喜餅試吃。</p>
+                <a class="gift-more" href="#products">看喜餅系列 →</a>
+              </div>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="walk-scene walk-gift" data-scale="1.44" data-blur="4"
+                style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
+          <picture>
+            <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
+            <img src="images/walk/06.webp" width="1920" height="1080" alt="" loading="lazy">
+          </picture>
+          <div class="gift3d gift--newyear" aria-hidden="true">
+            <div class="gift-anchor">
+              <div class="gift-light"></div>
+              <div class="gift-shadow"></div>
+              <div class="gift-float">
+                <div class="gift-box">
+                  <div class="gift-face gift-front"></div>
+                  <div class="gift-face gift-right"></div>
+                  <div class="gift-face gift-back"></div>
+                  <div class="gift-face gift-left"></div>
+                  <div class="gift-face gift-top"></div>
+                  <div class="gift-face gift-bottom"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="gift-caption">
+            <div class="container">
+              <div class="gift-info">
+                <img class="gift-photo" src="images/newyear.webp" alt="2027 新年禮盒實拍" width="800" height="600" loading="lazy">
+                <p class="eyebrow">New Year · 04 / 04</p>
+                <h2>2027 新年禮盒</h2>
+                <p class="gift-en">NEW CHAPTER</p>
+                <p class="gift-desc">新年系列禮盒,另設新年企業專區。</p>
+                <a class="gift-more" href="#products">看新年禮盒 →</a>
+              </div>
+            </div>
+          </figcaption>
+        </figure>
+
+        <!-- 11 商品:旅人蛋糕(官網實拍) -->
         <figure class="walk-scene" style="--fx:50%; --fy:45%; --mx:50%; --my:45%">
           <picture>
             <source media="(max-width: 760px)" srcset="images/walk/08-m.webp" width="720" height="1280">
@@ -159,7 +296,7 @@
           </figcaption>
         </figure>
 
-        <!-- 9 商品:得獎達克瓦茲(官網實拍) -->
+        <!-- 12 商品:得獎達克瓦茲(官網實拍) -->
         <figure class="walk-scene" style="--fx:44%; --fy:52%; --mx:40%; --my:50%">
           <picture>
             <source media="(max-width: 760px)" srcset="images/walk/09-m.webp" width="720" height="1280">
