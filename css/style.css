@@ -364,7 +364,7 @@ button:focus-visible {
    往下捲時由 js/main.js 依捲動進度切換場景、放大推進。
    場景數量改變時,把 --scenes 改成新的數量即可。 */
 .walk {
-  --scenes: 12;
+  --scenes: 13;
   --stage-h: calc(100vh - var(--header-h));
   position: relative;
   background: var(--cocoa);
@@ -1261,9 +1261,8 @@ button:focus-visible {
     transition: none;
   }
 
-  .walk-hint .mouse::after,
-  .gift-float,
-  .gift-shadow {
+  /* 3D 禮盒的自轉與浮動保留(商品展示的重點,動作慢而柔和) */
+  .walk-hint .mouse::after {
     animation: none;
   }
 }

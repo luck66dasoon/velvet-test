@@ -83,10 +83,16 @@
     var intro = walk.querySelector('.walk-intro');
     var hint = walk.querySelector('.walk-hint');
     var progress = walk.querySelector('.walk-progress');
+    // banner 的走近效果是網站主視覺,依使用者決定:即使電腦開了「減少動態效果」也照常播放。
+    // 想改回「開了就只淡入淡出」,把 RESPECT_REDUCE 改成 true。
+    var RESPECT_REDUCE = false;
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var isStill = function () { return RESPECT_REDUCE && reduceMotion.matches; };
     var N = scenes.length;
     var FADE = 0.35;      // 穿越到下一幕佔一幕的多少(以「一幕」為單位)
-    var ZOOM = 0.15;      // 停留時慢慢推進多少(可在 figure 加 data-zoom 個別調整)
+    var TURN_SPAN = 0.7;  // 往右轉(甩鏡頭)佔一幕的多少,越大轉得越慢
+    var ZOOM = 0.25;      // 停留時慢慢推進多少(可在 figure 加 data-zoom 個別調整)
+    var CHAIN_ZOOM = 0.05; // 同一張背景連續好幾幕(禮盒幕)時,每捲過一幕背景再放大多少
     var FLY = 1.2;        // 穿越時再放大多少(越大衝得越猛)
     var BASE = 1.04;      // 圖片基本放大,模糊時邊緣才不會露白
     var BLUR = 8;         // 穿越時的動態模糊最多幾 px(0 = 不模糊)
@@ -112,19 +118,22 @@
       var z = parseFloat(s.getAttribute('data-zoom'));
       return isNaN(z) ? ZOOM : z;
     });
-    // data-scale:背景固定放大倍率(停留時不推進),用在接續上一幕畫面的禮盒幕
-    var fixedScale = scenes.map(function (s) { return parseFloat(s.getAttribute('data-scale')) || 0; });
     // 每一幕的背景照片
     var imgs = scenes.map(function (s) { return s.querySelector('picture img'); });
     // data-enter="turn":走進上一幕後「往右轉」就看到這一幕(不放大穿越,改成往右甩鏡頭)
     var turnIn = scenes.map(function (s) { return s.getAttribute('data-enter') === 'turn'; });
-    var PAN_BLUR = 40;    // 甩鏡頭時水平動態模糊最多幾 px
+    var PAN_BLUR = 26;    // 甩鏡頭時水平動態模糊最多幾 px
     var panBlur = document.querySelector('#pan-blur feGaussianBlur');
-    // 和下一幕用同一張背景(禮盒幕之間):換幕時背景不動,只換禮盒
+    // 換到第 i 幕的過程佔多長:往右轉的比較長(慢),其他是放大穿越
+    var span = scenes.map(function (s, i) { return turnIn[i] ? TURN_SPAN : FADE; });
+    // 和下一幕用同一張背景(展示牆 → 禮盒幕):換幕時背景不中斷,只換禮盒
     var sameBgNext = imgs.map(function (img, i) {
       var next = imgs[i + 1];
       return !!(img && next && img.getAttribute('src') === next.getAttribute('src'));
     });
+    // 同一張背景的一串幕,都跟著這串的第一幕一起放大(chainHead = 這串的第一幕)
+    var chainHead = [];
+    scenes.forEach(function (s, i) { chainHead[i] = i > 0 && sameBgNext[i - 1] ? chainHead[i - 1] : i; });
 
     var clamp = function (v, min, max) { return Math.min(max, Math.max(min, v)); };
 
@@ -144,8 +153,8 @@
     var giftLoop = false;
 
     function drawGift(g, now) {
-      var still = reduceMotion.matches;
-      var ry = -30 + (still ? 0 : now / 1000 * GIFT_AUTO + g.scroll);
+      // 禮盒一律慢慢自轉(即使開了「減少動態效果」也轉,這是商品展示的重點),往下捲會多轉
+      var ry = -30 + now / 1000 * GIFT_AUTO + g.scroll;
       g.box.style.transform = 'rotateX(-10deg) rotateY(' + (ry % 360).toFixed(2) + 'deg)';
       g.sides.forEach(function (s) {
         // 面向正前方(偏左上打光)最亮,轉到側邊、背面逐漸變暗
@@ -159,7 +168,7 @@
       gifts.forEach(function (g) {
         if (g.shown) { drawGift(g, now); any = true; }
       });
-      if (any && !reduceMotion.matches) {
+      if (any) {
         window.requestAnimationFrame(giftFrame);
       } else {
         giftLoop = false;
@@ -199,22 +208,38 @@
       return p * (N - 1 + HOLD);              // 0 ~ N-1+HOLD,整數部分就是第幾幕
     }
 
+    // 第 i 幕「被換掉」的進度(0 → 1)
+    function leaveOf(i, pos) {
+      return i < N - 1 ? clamp((pos - (i + 1 - span[i + 1])) / span[i + 1], 0, 1) : 0;
+    }
+    // 第 i 幕停留推進的進度:從換進來開始,到開始被換掉為止(0 → 1)
+    function holdOf(i, pos) {
+      var start = i === 0 ? 0 : i - span[i];
+      var end = i + 1 - (i < N - 1 ? span[i + 1] : FADE);
+      return clamp((pos - start) / (end - start), 0, 1);
+    }
+    // 背景照片隨捲動的放大倍率(不含穿越時的衝刺)
+    function baseScale(i, pos) {
+      var a = chainHead[i];
+      var s = BASE + zooms[a] * holdOf(a, pos);
+      // 同一張背景連續好幾幕(展示牆 → 禮盒):停留結束後繼續慢慢放大,整串用同一個倍率,畫面不會跳
+      if (sameBgNext[a]) s += CHAIN_ZOOM * Math.max(0, pos - (a + 1 - span[a + 1]));
+      return s;
+    }
+
     function draw(raw) {
       var pos = rhythm(raw);
-      var still = reduceMotion.matches;
+      var still = isStill();
 
       var smooth = function (x) { return x * x * (3 - 2 * x); }; // 起步、收尾都柔和
       var panAmount = 0;                 // 往右轉頭的進度(用來決定水平動態模糊)
       scenes.forEach(function (scene, i) {
         // 前面的幕疊在上層;每一幕穿越(放大衝走)後,露出下面的下一幕
-        var leave = i < N - 1 ? clamp((pos - (i + 1 - FADE)) / FADE, 0, 1) : 0;
+        var leave = leaveOf(i, pos);
         var rush = leave * leave;                         // 先慢後快,越衝越快
-        // 停留推進:從上一幕開始穿越、這一幕被露出時就開始慢慢推進
-        var start = i === 0 ? 0 : i - FADE;
-        var hold = clamp((pos - start) / (i + 1 - FADE - start), 0, 1);
         var turnThis = turnIn[i] && !still;                 // 這一幕是「右轉」之後看到的畫面
         var turnNext = i < N - 1 && turnIn[i + 1] && !still; // 走進這一幕後要往右轉
-        var arrive = clamp((pos - (i - FADE)) / FADE, 0, 1);
+        var arrive = clamp((pos - (i - span[i])) / span[i], 0, 1);
         // 穿越後段才變透明,前段是純放大;右轉時兩張都保持不透明
         var opacity = still ? 1 - leave
           : turnNext ? 1 : 1 - clamp((leave - 0.35) / 0.65, 0, 1);
@@ -227,16 +252,15 @@
         scene.style.filter = shift ? 'url(#pan-blur)' : '';
         if (turnThis && arrive > 0 && arrive < 1) panAmount = arrive;
         // 還沒輪到(被上一幕完全擋住)或已經穿越完的幕隱藏,省效能
-        var waiting = i > 0 && pos < i - FADE - 0.02;
+        var waiting = i > 0 && pos < i - span[i] - 0.02;
         scene.style.visibility = waiting || leave >= 1 ? 'hidden' : 'visible';
 
         var img = imgs[i];
         if (img) {
-          // 同一張背景的禮盒幕之間背景不動;要右轉時不放大穿越,只再往前走一點
+          // 往下捲就一直放大(走近);同一張背景的幕之間不穿越;要右轉時不穿越,只再往前走一點
           var flyThis = !still && !sameBgNext[i] && !turnNext;
           var scale = still ? BASE
-            : (fixedScale[i] || BASE + zooms[i] * hold) +
-              (flyThis ? FLY * rush : turnNext ? 0.12 * smooth(leave) : 0);
+            : baseScale(i, pos) + (flyThis ? FLY * rush : turnNext ? 0.12 * smooth(leave) : 0);
           img.style.transform = 'scale(' + scale.toFixed(4) + ')';
           var blur = flyThis ? leave * BLUR : 0;          // 衝過去時帶一點動態模糊
           img.style.filter = blur > 0.3 ? 'blur(' + blur.toFixed(1) + 'px)' : '';
@@ -276,7 +300,7 @@
     function tick(now) {
       var dt = lastTime ? Math.min(now - lastTime, 64) : 16.7;
       lastTime = now;
-      if (reduceMotion.matches) {
+      if (isStill()) {
         current = target;
       } else {
         current += (target - current) * (1 - Math.pow(1 - SMOOTH, dt / 16.7));

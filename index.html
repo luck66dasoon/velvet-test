@@ -56,9 +56,10 @@
            同步修改 css/style.css 裡 .walk 的 --scenes。
          - 圖片放在 images/walk/:01.webp(桌機 16:9)、01-m.webp(手機 9:16)……
          - --fx / --fy:畫面放大時「往哪裡推進」的焦點(桌機);--mx / --my 為手機版。
-         - 第 1~6 幕(走進店內的過程)為 AI 生成的示意圖;
-           第 7~10 幕是店內半空中旋轉的 3D 禮盒,依官網照片製作(樣式在 css/style.css 的 .gift3d);
-           第 11、12 幕為官網實拍商品照。 -->
+         - 換幕方式:預設是「放大穿越」;figure 加 data-enter="turn" 則改成從上一幕「往右轉」過來。
+         - 走進店內的 7 幕(1~4、4b、5、6)為 AI 生成的示意圖;
+           接著 4 幕是店內半空中旋轉的 3D 禮盒,依官網照片製作(樣式在 css/style.css 的 .gift3d);
+           最後 2 幕為官網實拍商品照。 -->
     <section class="walk" id="walk" aria-label="走進法絨:從門市外觀到店內與甜點">
       <div class="walk-stage">
 
@@ -108,9 +109,17 @@
           </figcaption>
         </figure>
 
-        <!-- 5 店內全景(data-enter="turn":走進台北門市那一幕後往右轉,就看到這裡;
-             換幕時像往右甩鏡頭,水平動態模糊用最下方的 #pan-blur) -->
-        <figure class="walk-scene" data-enter="turn" style="--fx:58%; --fy:40%; --mx:50%; --my:40%">
+        <!-- 4b 右轉看見展示區(data-enter="turn":走進台北門市那一幕後往右轉,就看到這裡;
+             換幕時像往右甩鏡頭,水平動態模糊用最下方的 #pan-blur;接著往右側的展示台走過去) -->
+        <figure class="walk-scene" data-enter="turn" style="--fx:76%; --fy:42%; --mx:62%; --my:45%">
+          <picture>
+            <source media="(max-width: 760px)" srcset="images/walk/04b-m.webp" width="720" height="1280">
+            <img src="images/walk/04b.webp" width="1920" height="1080" alt="右轉看見店內示意:沙發與茶几,遠處是粉橘色展示台與拱形壁龕">
+          </picture>
+        </figure>
+
+        <!-- 5 店內全景 -->
+        <figure class="walk-scene" style="--fx:58%; --fy:40%; --mx:50%; --my:40%">
           <picture>
             <source media="(max-width: 760px)" srcset="images/walk/05-m.webp" width="720" height="1280">
             <img src="images/walk/05.webp" width="1920" height="1080" alt="店內全景示意:沙發區與發光的拱形展示牆">
@@ -135,10 +144,10 @@
         <!-- 7~10 店內半空中的 3D 禮盒:一幕一款,往下捲換下一款
              - 每款依官網照片製作:正面貼圖 images/gift-*-front.webp 由官網照片拉正而成,
                盒子比例、側面與頂底顏色依照片設定(css/style.css 的 .gift--款式)。
-             - 背景沿用第 6 幕的拱形展示牆,固定在第 6 幕停留結束時的大小與焦點(data-scale、--fx/--fy),
+             - 背景沿用第 6 幕的拱形展示牆(焦點 --fx/--fy 要和第 6 幕相同),接著第 6 幕的大小繼續慢慢放大,
                不加模糊,禮盒就像真的浮在店裡;換款時舊的放大衝過去、新的從遠處由小變大。
              - 旁邊的商品介紹卡,名稱取自官網。 -->
-        <figure class="walk-scene walk-gift" data-scale="1.19"
+        <figure class="walk-scene walk-gift"
                 style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
           <picture>
             <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
@@ -173,7 +182,7 @@
           </figcaption>
         </figure>
 
-        <figure class="walk-scene walk-gift" data-scale="1.19"
+        <figure class="walk-scene walk-gift"
                 style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
           <picture>
             <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
@@ -208,7 +217,7 @@
           </figcaption>
         </figure>
 
-        <figure class="walk-scene walk-gift" data-scale="1.19"
+        <figure class="walk-scene walk-gift"
                 style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
           <picture>
             <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
@@ -243,7 +252,7 @@
           </figcaption>
         </figure>
 
-        <figure class="walk-scene walk-gift" data-scale="1.19"
+        <figure class="walk-scene walk-gift"
                 style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
           <picture>
             <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
