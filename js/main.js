@@ -370,6 +370,8 @@
       intro.style.opacity = introAlpha;
       intro.style.transform = 'translateY(' + ((1 - introAlpha) * -24).toFixed(1) + 'px)';
       intro.style.visibility = introAlpha > 0.02 ? 'visible' : 'hidden';
+      // 開場文字後面的奶油色光暈跟著文字一起淡掉,文字消失後照片就是清楚的
+      scenes[0].style.setProperty('--veil', introAlpha.toFixed(3));
       hint.style.opacity = clamp(1 - raw / (INTRO_FADE * 0.6), 0, 1);
 
       var active = clamp(Math.round(pos), 0, N - 1);

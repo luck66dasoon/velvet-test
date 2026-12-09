@@ -562,8 +562,10 @@ a.announcement-item:hover {
     linear-gradient(to right, rgba(40, 26, 18, 0.55) 0%, rgba(40, 26, 18, 0.2) 40%, rgba(40, 26, 18, 0) 65%);
 }
 
-/* 開場那一幕:中間一圈淡淡的奶油色光暈,咖啡色的標誌字才清楚(像品牌主視覺的淺色底) */
+/* 開場那一幕:中間一圈淡淡的奶油色光暈,咖啡色的標誌字才清楚(像品牌主視覺的淺色底);
+   往下捲時跟著開場文字一起淡掉(--veil 由 js/main.js 設定,1 → 0) */
 .walk-scene--intro::after {
+  opacity: var(--veil, 1);
   background:
     radial-gradient(ellipse 42% 54% at 50% 50%, rgba(var(--logo-veil), 0.95) 0%, rgba(var(--logo-veil), 0.84) 50%, rgba(var(--logo-veil), 0) 100%);
 }
