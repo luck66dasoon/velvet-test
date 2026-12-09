@@ -111,6 +111,14 @@
     var stage = walk.querySelector('.walk-stage');
     var scenes = Array.prototype.slice.call(walk.querySelectorAll('.walk-scene'));
     var intro = walk.querySelector('.walk-intro');
+    // 開場文字的分層視差:每一層在開場淡出的哪一段(from → to,0~1)離開、往上移多少 px、縮小多少
+    var INTRO_BLUR = 6;   // 開場文字淡出時最多模糊幾 px(景深失焦)
+    var introLayers = [
+      { sel: '.hero-actions', from: 0, to: 0.6, rise: 64, shrink: 0.04 },
+      { sel: '.hero-tagline', from: 0.1, to: 0.8, rise: 40, shrink: 0.04 },
+      { sel: '.hero-logo', from: 0.2, to: 1, rise: 18, shrink: 0.06, logo: true }
+    ].map(function (l) { l.el = intro.querySelector(l.sel); return l; })
+      .filter(function (l) { return l.el; });
     var hint = walk.querySelector('.walk-hint');
     var progress = walk.querySelector('.walk-progress');
     // banner 的走近效果是網站主視覺,依使用者決定:即使電腦開了「減少動態效果」也照常播放。
@@ -395,12 +403,24 @@
       }
 
       // 開場文字依捲動距離淡出(第一幕加長後,淡出的速度不變,淡出後照片多停一下)
-      var introAlpha = clamp(1 - raw / INTRO_FADE, 0, 1);
-      intro.style.opacity = introAlpha;
-      intro.style.transform = 'translateY(' + ((1 - introAlpha) * -24).toFixed(1) + 'px)';
-      intro.style.visibility = introAlpha > 0.02 ? 'visible' : 'hidden';
-      // 開場文字後面的奶油色光暈跟著文字一起淡掉,文字消失後照片就是清楚的
-      scenes[0].style.setProperty('--veil', introAlpha.toFixed(3));
+      // 分層視差 + 景深失焦:按鈕最先、移得最多,短句其次,標誌最後、移得最少;
+      // 淡出時一邊模糊、微微縮小,像鏡頭的對焦點從文字移到門市
+      var t = clamp(raw / INTRO_FADE, 0, 1);
+      var depth = window.innerWidth < 760 ? 0.7 : 1;   // 手機移動幅度小一點
+      var logoAlpha = 1;
+      introLayers.forEach(function (layer) {
+        var a = smooth(clamp((t - layer.from) / (layer.to - layer.from), 0, 1));
+        var el = layer.el;
+        el.style.opacity = (1 - a).toFixed(3);
+        el.style.transform = a > 0
+          ? 'translateY(' + (-layer.rise * depth * a).toFixed(1) + 'px) scale(' + (1 - layer.shrink * a).toFixed(4) + ')'
+          : '';
+        el.style.filter = a > 0.01 ? 'blur(' + (INTRO_BLUR * a).toFixed(1) + 'px)' : '';
+        if (layer.logo) logoAlpha = 1 - a;
+      });
+      intro.style.visibility = t < 0.98 ? 'visible' : 'hidden';
+      // 開場文字後面的奶油色光暈跟著標誌(最後消失的那層)一起淡掉,文字消失後照片就是清楚的
+      scenes[0].style.setProperty('--veil', logoAlpha.toFixed(3));
       hint.style.opacity = clamp(1 - raw / (INTRO_FADE * 0.6), 0, 1);
 
       var active = clamp(Math.round(pos), 0, N - 1);
