@@ -152,6 +152,7 @@
     // data-enter="turn":走進上一幕後「往右轉」就看到這一幕(不放大穿越,改成往右甩鏡頭)
     var turnIn = scenes.map(function (s) { return s.getAttribute('data-enter') === 'turn'; });
     var PAN_BLUR = 26;    // 甩鏡頭時水平動態模糊最多幾 px
+    var PAN_DIR = 1;      // 甩鏡頭方向:1 = 上一張往右移出、下一張從左邊進來;-1 = 相反
     var panBlur = document.querySelector('#pan-blur feGaussianBlur');
     // data-pass:這一幕不停留,直接走過去(只佔 PASS_WEIGHT 幕的捲動長度、等速)
     var PASS_WEIGHT = 0.6;
@@ -293,9 +294,10 @@
           : turnNext ? 1 : 1 - clamp((leave - 0.35) / 0.65, 0, 1);
         scene.style.opacity = opacity.toFixed(3);
         scene.style.zIndex = N - i;
-        // 右轉:像拿著相機往右甩鏡頭,這一張往左滑出、下一張從右邊接上(中間靠動態模糊連起來)
-        var shift = turnThis && arrive < 1 ? (1 - smooth(arrive)) * 100
-          : turnNext && leave > 0 ? -smooth(leave) * 100 : 0;
+        // 轉彎:像拿著相機甩鏡頭,這一張往旁邊滑出、下一張從另一邊接上(中間靠動態模糊連起來)
+        // PAN_DIR = 1:這一張往右移出、下一張從左邊進來;-1 則相反
+        var shift = turnThis && arrive < 1 ? -PAN_DIR * (1 - smooth(arrive)) * 100
+          : turnNext && leave > 0 ? PAN_DIR * smooth(leave) * 100 : 0;
         scene.style.transform = shift ? 'translateX(' + shift.toFixed(2) + '%)' : '';
         scene.style.filter = shift ? 'url(#pan-blur)' : '';
         if (turnThis && arrive > 0 && arrive < 1) panAmount = arrive;
