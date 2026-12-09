@@ -166,6 +166,11 @@
     var PASS_WEIGHT = 0.6;
     var passes = scenes.map(function (s) { return s.hasAttribute('data-pass'); });
     var weights = passes.map(function (p) { return p ? PASS_WEIGHT : 1; });
+    // 第一幕:開場文字淡出後,照片再多停一下(多佔 FIRST_HOLD 幕的捲動長度)才換下一張;
+    // 開場文字在捲動 INTRO_FADE 幕的長度內淡出。改 FIRST_HOLD 時,css 的 .walk --scenes 也要跟著調
+    var FIRST_HOLD = 0.6;
+    var INTRO_FADE = 0.35;
+    weights[0] += FIRST_HOLD;
     var TOTAL = HOLD;     // 整段 banner 的捲動長度(以「一幕」為單位)
     for (var w = 0; w < N - 1; w++) TOTAL += weights[w];
     // 換到第 i 幕的過程佔多長:往右轉的比較長(慢),其他是放大穿越
@@ -360,11 +365,12 @@
         panBlur.setAttribute('stdDeviation', smear.toFixed(1) + ' 0');
       }
 
-      var introAlpha = clamp(1 - pos / 0.45, 0, 1);
+      // 開場文字依捲動距離淡出(第一幕加長後,淡出的速度不變,淡出後照片多停一下)
+      var introAlpha = clamp(1 - raw / INTRO_FADE, 0, 1);
       intro.style.opacity = introAlpha;
       intro.style.transform = 'translateY(' + ((1 - introAlpha) * -24).toFixed(1) + 'px)';
       intro.style.visibility = introAlpha > 0.02 ? 'visible' : 'hidden';
-      hint.style.opacity = clamp(1 - pos / 0.25, 0, 1);
+      hint.style.opacity = clamp(1 - raw / (INTRO_FADE * 0.6), 0, 1);
 
       var active = clamp(Math.round(pos), 0, N - 1);
       dots.forEach(function (d, i) { d.classList.toggle('is-active', i === active); });

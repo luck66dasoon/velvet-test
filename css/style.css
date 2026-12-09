@@ -496,9 +496,10 @@ a.announcement-item:hover {
 /* ---------- 主視覺:捲動式「走進法絨」 ----------
    .walk 是一段很高的區塊,裡面的 .walk-stage 會黏在畫面上;
    往下捲時由 js/main.js 依捲動進度切換場景、放大推進。
-   場景數量改變時,把 --scenes 改成新的數量即可。 */
+   --scenes 是捲動長度(以「一幕」為單位):場景數量 11 + 第一幕多停的 0.6(對應 js/main.js 的 FIRST_HOLD)。
+   場景數量改變時,把 --scenes 跟著加減即可。 */
 .walk {
-  --scenes: 11;
+  --scenes: 11.6;
   --stage-h: calc(100vh - var(--header-h));
   position: relative;
   background: var(--cocoa);
