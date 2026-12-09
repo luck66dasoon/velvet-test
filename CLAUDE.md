@@ -34,5 +34,5 @@
 
 ## Git
 
-- 目前只有本機 repo(分支 `main`)。
-- **未經使用者同意,不要建立遠端 repo、不要 push。**
+- 遠端 repo:<https://github.com/luck66dasoon/velvet-test>(`origin`,分支 `main`)。
+- **未經使用者同意,不要 push、不要建立其他遠端 repo。**
