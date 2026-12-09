@@ -14,7 +14,8 @@ velvet/
 ├── css/
 │   └── style.css     版面與配色(顏色集中在最上方 :root)
 ├── js/
-│   └── main.js       手機選單、捲動效果、頁尾年份
+│   └── main.js       手機選單、捲動式 banner、捲動淡入、頁尾年份
+├── docs/             其他說明(AI 生成 banner 圖片的提示詞)
 ├── images/           LOGO 與照片(見下方「圖片」)
 ├── README.md         本說明
 └── CLAUDE.md         給 Claude 的專案工作準則
@@ -23,7 +24,7 @@ velvet/
 ## 網頁區塊
 
 1. **頁首導覽**:LOGO + 文字標誌 + 選單 + 「線上訂購」(連到官網;手機版為漢堡選單)
-2. **主視覺**:品牌名稱、標語、兩顆按鈕、主視覺照片
+2. **主視覺(捲動式 banner)**:往下捲動時畫面固定,從台北門市外觀慢慢推近、依序淡入店內沙發區、拱形展示牆、高雄門市甜點櫃、旅人蛋糕、得獎達克瓦茲;捲完才接到下一個區塊。開場顯示品牌名稱、標語與按鈕,之後每一幕有自己的說明文字。
 3. **品牌故事**(`#story`):主廚 Vicky 的故事 + 嚴選食材(日本麵粉、法國奶油、台灣在地風味)
 4. **禮盒系列**(`#products`):喜餅、彌月、新年三張卡片 + 喜餅系列(花約、花續、純白婚禮、嫣紅誓約)+ 企業合作橫條
 5. **門市資訊**(`#contact`):台北、高雄門市各 3 張照片、地址、營業時間、電話、Google 地圖連結,以及 IG / FB / LINE
@@ -39,12 +40,20 @@ velvet/
 | --- | --- | --- |
 | `logo.png` / `logo-cream.png` | LOGO(原色 / 米白色,米白用在深色頁尾) | 461×600 |
 | `favicon.png` | 瀏覽器分頁小圖示、手機主畫面圖示 | 180×180 |
-| `hero.webp` | 主視覺 | 960×1200 |
+| `walk/01.webp`~`walk/06.webp` | 捲動式 banner 的 6 幕(桌機) | 1920×1080 |
+| `walk/01-m.webp`~`walk/06-m.webp` | 捲動式 banner 的 6 幕(手機) | 720×1280 |
 | `story.webp` | 品牌故事(食材) | 1200×900 |
 | `wedding.webp`、`baby.webp`、`newyear.webp` | 喜餅 / 彌月 / 新年禮盒卡片 | 800×600 |
 | `wedding-huayue.webp`、`wedding-huaxu.webp`、`wedding-white.webp`、`wedding-vows.webp` | 喜餅系列 | 800×600 |
 | `store-taipei-1~3.webp`、`store-kaohsiung-1~3.webp` | 門市照片(第 1 張為大圖) | 1200×800 / 600×600 |
 | `og-image.jpg` | 社群分享預覽圖 | 1200×630 |
+
+### 捲動式 banner 換圖或增加幕數
+
+- 每一幕是 `index.html` 裡的一個 `<figure class="walk-scene">`,照順序排列;桌機圖用 16:9、手機圖用 9:16。
+- 增加或減少幕數時,要同步修改 `css/style.css` 裡 `.walk` 的 `--scenes`。
+- `--fx` / `--fy`(手機版是 `--mx` / `--my`)是畫面放大時要「往哪裡推進」的位置。
+- 想要更像真的走進店裡,需要更多張連續的畫面,用 AI 生成的提示詞與注意事項見 [docs/hero-banner-提示詞.md](docs/hero-banner-提示詞.md)。
 
 ### 換照片
 

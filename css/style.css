@@ -242,7 +242,7 @@ button:focus-visible {
   top: 0;
   z-index: 50;
   height: var(--header-h);
-  background: rgba(247, 241, 234, 0.88);
+  background: rgba(247, 241, 234, 0.97);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   transition: box-shadow 0.3s;
@@ -344,40 +344,93 @@ button:focus-visible {
   display: none;
 }
 
-/* ---------- 主視覺 ---------- */
-.hero {
+/* ---------- 主視覺:捲動式「走進法絨」 ----------
+   .walk 是一段很高的區塊,裡面的 .walk-stage 會黏在畫面上;
+   往下捲時由 js/main.js 依捲動進度切換場景、放大推進。
+   場景數量改變時,把 --scenes 改成新的數量即可。 */
+.walk {
+  --scenes: 6;
+  --stage-h: calc(100vh - var(--header-h));
   position: relative;
-  overflow: hidden;
-  padding: 72px 0 112px;
+  background: var(--cocoa);
 }
 
-/* 柔和的奶茶色光暈 */
-.hero::before {
+@supports (height: 100svh) {
+  .walk {
+    --stage-h: calc(100svh - var(--header-h));
+  }
+}
+
+/* 有 JS 時才拉長區塊,沒有 JS 就只顯示第一幕 */
+.js .walk {
+  height: calc(var(--stage-h) + var(--scenes) * 75vh);
+}
+
+.walk-stage {
+  position: sticky;
+  top: var(--header-h);
+  height: var(--stage-h);
+  min-height: 480px;
+  overflow: hidden;
+}
+
+.walk-scene {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+}
+
+.walk-scene:first-child {
+  opacity: 1;
+}
+
+.walk-scene picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.walk-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--fx, 50%) var(--fy, 50%);
+  transform-origin: var(--fx, 50%) var(--fy, 50%);
+  will-change: transform;
+}
+
+/* 每一幕都蓋一層漸層,讓白色文字看得清楚 */
+.walk-scene::after {
   content: "";
   position: absolute;
-  top: -20%;
-  right: -10%;
-  width: 70vw;
-  max-width: 820px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(214, 191, 165, 0.55), rgba(214, 191, 165, 0) 70%);
+  inset: 0;
   pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(40, 26, 18, 0.7) 0%, rgba(40, 26, 18, 0.15) 50%, rgba(40, 26, 18, 0) 75%),
+    linear-gradient(to right, rgba(40, 26, 18, 0.55) 0%, rgba(40, 26, 18, 0.2) 40%, rgba(40, 26, 18, 0) 65%);
 }
 
-.hero-inner {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  align-items: center;
-  gap: 64px;
+/* 開場文字 */
+.walk-intro {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(72px, 12vh, 140px);
+  color: var(--cream);
+  will-change: opacity, transform;
+}
+
+.walk-intro .eyebrow {
+  color: var(--tea);
 }
 
 .hero-title {
   display: flex;
   flex-direction: column;
   font-weight: 500;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
+  color: inherit;
 }
 
 .hero-en {
@@ -386,21 +439,21 @@ button:focus-visible {
   font-weight: 500;
   font-size: clamp(4rem, 2.5rem + 6vw, 7.5rem);
   line-height: 0.95;
-  color: var(--cocoa);
+  color: var(--cream);
 }
 
 .hero-zh {
   font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem);
   letter-spacing: 0.6em;
-  color: var(--caramel);
+  color: var(--tea);
   margin-top: 0.75rem;
 }
 
 .hero-tagline {
   font-size: 1.1rem;
-  color: var(--muted);
+  color: rgba(247, 241, 234, 0.88);
   max-width: 30em;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
 }
 
 .hero-actions {
@@ -409,13 +462,122 @@ button:focus-visible {
   gap: 14px;
 }
 
-.placeholder-hero,
-.hero-img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: 200px 200px var(--radius) var(--radius);
-  object-fit: cover;
-  box-shadow: var(--shadow);
+.btn-light {
+  border: 1px solid rgba(247, 241, 234, 0.8);
+  color: var(--cream);
+}
+
+.btn-light:hover {
+  background: var(--cream);
+  color: var(--cocoa);
+}
+
+/* 每一幕的說明文字 */
+.walk-scene figcaption {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: clamp(72px, 12vh, 140px);
+  color: var(--cream);
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.walk-scene figcaption .container > * {
+  max-width: 32em;
+}
+
+.walk-scene figcaption .eyebrow {
+  color: var(--tea);
+  margin-bottom: 0.3rem;
+}
+
+.walk-scene figcaption h2 {
+  color: var(--cream);
+  font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.8rem);
+  letter-spacing: 0.12em;
+  margin-bottom: 0.5rem;
+}
+
+.walk-scene figcaption p {
+  margin: 0;
+  color: rgba(247, 241, 234, 0.88);
+}
+
+.walk-scene figcaption .btn {
+  margin-top: 1.5rem;
+}
+
+/* 右側進度點 */
+.walk-progress {
+  position: absolute;
+  right: clamp(16px, 3vw, 40px);
+  top: 50%;
+  transform: translateY(-50%);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.walk-progress li {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(247, 241, 234, 0.45);
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.walk-progress li.is-active {
+  background: var(--cream);
+  transform: scale(1.6);
+}
+
+/* 「向下滑動」提示 */
+.walk-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--cream);
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  pointer-events: none;
+}
+
+.walk-hint .mouse {
+  position: relative;
+  width: 22px;
+  height: 34px;
+  border: 1.5px solid rgba(247, 241, 234, 0.85);
+  border-radius: 12px;
+}
+
+.walk-hint .mouse::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--cream);
+  animation: wheel 1.6s ease-in-out infinite;
+}
+
+@keyframes wheel {
+  0% { opacity: 0; transform: translateY(-3px); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(8px); }
 }
 
 /* ---------- 品牌故事 ---------- */
@@ -828,6 +990,10 @@ button:focus-visible {
   .card {
     transition: none;
   }
+
+  .walk-hint .mouse::after {
+    animation: none;
+  }
 }
 
 /* =========================================================
@@ -838,7 +1004,6 @@ button:focus-visible {
     padding: 88px 0;
   }
 
-  .hero-inner,
   .story-inner {
     gap: 48px;
   }
@@ -951,18 +1116,38 @@ button:focus-visible {
     display: none;
   }
 
-  /* 主視覺改成上下排列 */
-  .hero {
-    padding: 40px 0 72px;
+  /* 主視覺(捲動式)手機版 */
+  .walk-scene::after {
+    background: linear-gradient(to top, rgba(40, 26, 18, 0.7) 0%, rgba(40, 26, 18, 0.12) 50%, rgba(40, 26, 18, 0) 75%);
   }
 
-  .hero::before {
-    width: 120vw;
-    top: -10%;
-    right: -40%;
+  .walk-intro,
+  .walk-scene figcaption {
+    bottom: 84px;
   }
 
-  .hero-inner,
+  .hero-en {
+    font-size: 4.2rem;
+  }
+
+  .hero-tagline {
+    font-size: 1rem;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 140px;
+    max-width: 220px;
+  }
+
+  .walk-progress {
+    right: 10px;
+  }
+
+  .walk-scene img {
+    object-position: var(--mx, 50%) var(--my, 50%);
+    transform-origin: var(--mx, 50%) var(--my, 50%);
+  }
+
   .story-inner,
   .shop-grid {
     grid-template-columns: 1fr;
@@ -1011,35 +1196,6 @@ button:focus-visible {
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
-  }
-
-  .hero-text {
-    text-align: center;
-  }
-
-  .hero-zh {
-    letter-spacing: 0.5em;
-    padding-left: 0.5em; /* 抵銷字距,讓中文置中 */
-  }
-
-  .hero-tagline {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .hero-actions {
-    justify-content: center;
-  }
-
-  .hero-actions .btn {
-    flex: 1 1 140px;
-    max-width: 220px;
-  }
-
-  .placeholder-hero,
-  .hero-img {
-    aspect-ratio: 4 / 4.5;
-    border-radius: 160px 160px var(--radius) var(--radius);
   }
 
   .card-grid {

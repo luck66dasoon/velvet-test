@@ -50,25 +50,116 @@
 
   <main>
 
-    <!-- ===== 主視覺 ===== -->
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-text reveal">
-          <p class="eyebrow">Velvet Patisserie · 法式手工甜點</p>
-          <h1 class="hero-title">
-            <span class="hero-en">velvet</span>
-            <span class="hero-zh">法絨</span>
-          </h1>
-          <p class="hero-tagline">嚴選台、日、法的優質食材,<br class="br-desktop">以傳統手工做出典雅耐吃的法式甜點。</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#products">探索禮盒</a>
-            <a class="btn btn-ghost" href="#contact">門市資訊</a>
+    <!-- ===== 主視覺:捲動式「走進法絨」 =====
+         往下捲動時,從門市外觀一路推進到店內、再到甜點。
+         - 每一幕是一個 <figure class="walk-scene">,照順序排列;增減幕數時,
+           同步修改 css/style.css 裡 .walk 的 --scenes。
+         - 圖片放在 images/walk/:01.webp(桌機 16:9)、01-m.webp(手機 9:16)……
+         - --fx / --fy:畫面放大時「往哪裡推進」的焦點(桌機);--mx / --my 為手機版。 -->
+    <section class="walk" id="walk" aria-label="走進法絨:從門市外觀到店內與甜點">
+      <div class="walk-stage">
+
+        <figure class="walk-scene" style="--fx:60%; --fy:28%; --mx:35%; --my:30%">
+          <picture>
+            <source media="(max-width: 760px)" srcset="images/walk/01-m.webp" width="720" height="1280">
+            <img src="images/walk/01.webp" width="1920" height="1080" fetchpriority="high"
+                 alt="法絨台北門市外觀:白色外牆、長椅與印有 VELVET PATISSERIE 的玻璃窗">
+          </picture>
+        </figure>
+
+        <figure class="walk-scene" style="--fx:42%; --fy:55%; --mx:50%; --my:55%">
+          <picture>
+            <source media="(max-width: 760px)" srcset="images/walk/02-m.webp" width="720" height="1280">
+            <img src="images/walk/02.webp" width="1920" height="1080" alt="台北門市店內的沙發座位區與布幔">
+          </picture>
+          <figcaption>
+            <div class="container">
+              <p class="eyebrow">Taipei Store</p>
+              <h2>台北門市</h2>
+              <p>臺北市大安區仁愛路四段105巷5號</p>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="walk-scene" style="--fx:33%; --fy:58%; --mx:49%; --my:60%">
+          <picture>
+            <source media="(max-width: 760px)" srcset="images/walk/03-m.webp" width="720" height="1280">
+            <img src="images/walk/03.webp" width="1920" height="1080" alt="拱形展示牆上的喜餅禮盒與甜點">
+          </picture>
+          <figcaption>
+            <div class="container">
+              <p class="eyebrow">Gift Boxes</p>
+              <h2>禮盒陳列</h2>
+              <p>拱形展示牆上的喜餅禮盒與甜點。</p>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="walk-scene" style="--fx:56%; --fy:58%; --mx:55%; --my:60%">
+          <picture>
+            <source media="(max-width: 760px)" srcset="images/walk/04-m.webp" width="720" height="1280">
+            <img src="images/walk/04.webp" width="1920" height="1080" alt="高雄門市的甜點展示櫃">
+          </picture>
+          <figcaption>
+            <div class="container">
+              <p class="eyebrow">Kaohsiung Store</p>
+              <h2>高雄門市</h2>
+              <p>高雄市鼓山區美術南二路33號</p>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="walk-scene" style="--fx:50%; --fy:45%; --mx:50%; --my:45%">
+          <picture>
+            <source media="(max-width: 760px)" srcset="images/walk/05-m.webp" width="720" height="1280">
+            <img src="images/walk/05.webp" width="1920" height="1080" alt="白色甜點台上的巧克力旅人蛋糕">
+          </picture>
+          <figcaption>
+            <div class="container">
+              <p class="eyebrow">Handmade</p>
+              <h2>法式手工甜點</h2>
+              <p>嚴選台、日、法優質食材,以傳統手工製作。</p>
+            </div>
+          </figcaption>
+        </figure>
+
+        <figure class="walk-scene" style="--fx:44%; --fy:52%; --mx:40%; --my:50%">
+          <picture>
+            <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
+            <img src="images/walk/06.webp" width="1920" height="1080" alt="玫瑰達克瓦茲">
+          </picture>
+          <figcaption>
+            <div class="container">
+              <p class="eyebrow">Award</p>
+              <h2>得獎達克瓦茲</h2>
+              <p>2026 新味食潮獎 特別獎</p>
+              <a class="btn btn-primary" href="#products">探索禮盒</a>
+            </div>
+          </figcaption>
+        </figure>
+
+        <!-- 開場文字(第一幕) -->
+        <div class="walk-intro">
+          <div class="container">
+            <p class="eyebrow">Velvet Patisserie · 法式手工甜點</p>
+            <h1 class="hero-title">
+              <span class="hero-en">velvet</span>
+              <span class="hero-zh">法絨</span>
+            </h1>
+            <p class="hero-tagline">嚴選台、日、法的優質食材,<br class="br-desktop">以傳統手工做出典雅耐吃的法式甜點。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#products">探索禮盒</a>
+              <a class="btn btn-light" href="#contact">門市資訊</a>
+            </div>
           </div>
         </div>
 
-        <img class="hero-img reveal" src="images/hero.webp" width="960" height="1200"
-             alt="白色甜點台上的柳橙巧克力旅人蛋糕">
+        <ol class="walk-progress" aria-hidden="true"></ol>
 
+        <div class="walk-hint" aria-hidden="true">
+          <span class="mouse"></span>
+          <span>向下滑動</span>
+        </div>
       </div>
     </section>
 
