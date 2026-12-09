@@ -42,6 +42,8 @@
   --footer-copy: #a67e0b;       /* 版權文字 */
   --footer-icon: #9c704c;       /* 社群圖示 */
   --footer-bar: #9c704c;        /* 頁尾最下方色條 */
+  --brand-btn: #9c704c;         /* 官網的咖啡色長方形按鈕(首頁開場) */
+  --brand-btn-hover: #85603f;
 
   /* 待補標記 */
   --todo-bg: #fbe7c6;
@@ -557,65 +559,115 @@ a.announcement-item:hover {
     linear-gradient(to right, rgba(40, 26, 18, 0.55) 0%, rgba(40, 26, 18, 0.2) 40%, rgba(40, 26, 18, 0) 65%);
 }
 
-/* 開場文字 */
+/* 開場那一幕:文字置中,改成中間稍暗,讓白字看得清楚 */
+.walk-scene--intro::after {
+  background:
+    radial-gradient(ellipse 46% 52% at 50% 50%, rgba(40, 26, 18, 0.6) 0%, rgba(40, 26, 18, 0.3) 60%, rgba(40, 26, 18, 0) 100%),
+    linear-gradient(to top, rgba(40, 26, 18, 0.35) 0%, rgba(40, 26, 18, 0) 35%);
+}
+
+/* 開場文字:照官網風格置中排版 */
 .walk-intro {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: clamp(72px, 12vh, 140px);
-  color: var(--cream);
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--gutter) 56px;
+  color: #ffffff;
+  text-align: center;
+  pointer-events: none;
   will-change: opacity, transform;
 }
 
-.walk-intro .eyebrow {
-  color: var(--tea);
+.hero-box {
+  pointer-events: auto;
+  text-shadow: 0 1px 12px rgba(40, 26, 18, 0.35);
+}
+
+/* [ 法式手工甜點 ] */
+.hero-kicker {
+  margin: 0 0 18px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  letter-spacing: 0.35em;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .hero-title {
   display: flex;
   flex-direction: column;
-  font-weight: 500;
-  margin-bottom: 1.25rem;
+  align-items: center;
+  margin: 0 0 22px;
   color: inherit;
 }
 
 .hero-en {
-  font-family: var(--font-latin);
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(4rem, 2.5rem + 6vw, 7.5rem);
-  line-height: 0.95;
-  color: var(--cream);
+  font-family: "Lora", var(--font-latin);
+  font-weight: 600;
+  font-size: clamp(3rem, 2rem + 4vw, 5.4rem);
+  line-height: 1;
+  letter-spacing: 0.16em;
+  margin-right: -0.16em;  /* 抵掉最後一個字母的字距,讓字真正置中 */
 }
 
-.hero-zh {
-  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem);
-  letter-spacing: 0.6em;
-  color: var(--tea);
-  margin-top: 0.75rem;
+/* — 法 絨 PATISSERIE — */
+.hero-sub {
+  margin-top: 16px;
+  font-family: var(--font-ui);
+  font-size: clamp(15px, 0.85rem + 0.3vw, 18px);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .hero-tagline {
-  font-size: 1.1rem;
-  color: rgba(247, 241, 234, 0.88);
-  max-width: 30em;
-  margin-bottom: 2rem;
+  margin: 0 auto 30px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
 }
 
-.btn-light {
-  border: 1px solid rgba(247, 241, 234, 0.8);
-  color: var(--cream);
+/* 官網的咖啡色長方形按鈕 */
+.hero-btn {
+  display: inline-block;
+  min-width: 200px;
+  padding: 9px 40px;
+  border: 1px solid var(--brand-btn);
+  border-radius: 3px;
+  background: var(--brand-btn);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  text-shadow: none;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
 }
 
-.btn-light:hover {
-  background: var(--cream);
-  color: var(--cocoa);
+.hero-btn:hover {
+  background: var(--brand-btn-hover);
+  border-color: var(--brand-btn-hover);
+}
+
+.hero-btn--line {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-btn--line:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--nav-ink);
 }
 
 /* 每一幕的說明文字 */
@@ -1670,31 +1722,42 @@ a.announcement-item:hover {
     padding: 72px 0;
   }
 
-  .br-desktop {
-    display: none;
-  }
-
   /* 主視覺(捲動式)手機版 */
   .walk-scene::after {
     background: linear-gradient(to top, rgba(40, 26, 18, 0.7) 0%, rgba(40, 26, 18, 0.12) 50%, rgba(40, 26, 18, 0) 75%);
   }
 
-  .walk-intro,
   .walk-scene figcaption {
     bottom: 84px;
   }
 
-  .hero-en {
-    font-size: 4.2rem;
+  .walk-scene--intro::after {
+    background:
+      radial-gradient(ellipse 80% 45% at 50% 50%, rgba(40, 26, 18, 0.6) 0%, rgba(40, 26, 18, 0.3) 60%, rgba(40, 26, 18, 0) 100%),
+      linear-gradient(to top, rgba(40, 26, 18, 0.35) 0%, rgba(40, 26, 18, 0) 35%);
+  }
+
+  .walk-intro {
+    padding-bottom: 72px;
+  }
+
+  .hero-kicker {
+    font-size: 13px;
+    margin-bottom: 14px;
   }
 
   .hero-tagline {
-    font-size: 1rem;
+    font-size: 15px;
   }
 
-  .hero-actions .btn {
-    flex: 1 1 140px;
-    max-width: 220px;
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-btn {
+    width: 220px;
   }
 
   .walk-progress {

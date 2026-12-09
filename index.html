@@ -20,7 +20,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lora&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lora:wght@400;600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -141,7 +141,7 @@
       <div class="walk-stage">
 
         <!-- 1 門市外觀(開場) -->
-        <figure class="walk-scene" style="--fx:47%; --fy:43%; --mx:50%; --my:43%">
+        <figure class="walk-scene walk-scene--intro" style="--fx:47%; --fy:43%; --mx:50%; --my:43%">
           <picture>
             <source media="(max-width: 760px)" srcset="images/walk/01-m.webp" width="720" height="1280">
             <img src="images/walk/01.webp" width="1920" height="1080" fetchpriority="high"
@@ -360,18 +360,19 @@
           </figcaption>
         </figure>
 
-        <!-- 開場文字(第一幕) -->
+        <!-- 開場文字(第一幕):排版照官網 www.velvet.com.tw 的風格——
+             置中、方括號小標、Lora 襯線字標題、前後加破折號的副標、短句、咖啡色長方形按鈕 -->
         <div class="walk-intro">
-          <div class="container">
-            <p class="eyebrow">Velvet Patisserie · 法式手工甜點</p>
+          <div class="hero-box">
+            <p class="hero-kicker">[ 法式手工甜點 ]</p>
             <h1 class="hero-title">
-              <span class="hero-en">velvet</span>
-              <span class="hero-zh">法絨</span>
+              <span class="hero-en">VELVET</span>
+              <span class="hero-sub">— 法 絨 PATISSERIE —</span>
             </h1>
-            <p class="hero-tagline">嚴選台、日、法的優質食材,<br class="br-desktop">以傳統手工做出典雅耐吃的法式甜點。</p>
+            <p class="hero-tagline">嚴選台、日、法的優質食材,<br>以傳統手工做出典雅耐吃的法式甜點。</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#products">探索禮盒</a>
-              <a class="btn btn-light" href="#contact">門市資訊</a>
+              <a class="hero-btn" href="#products">探索禮盒</a>
+              <a class="hero-btn hero-btn--line" href="#contact">門市資訊</a>
             </div>
           </div>
         </div>
