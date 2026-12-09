@@ -98,7 +98,8 @@
   });
 
   /* ---------- 主視覺:跟著捲動「走進法絨」 ----------
-     捲動進度 0 → 1 對應到第 1 幕 → 最後一幕。換幕不用淡入淡出,而是「放大穿越」:
+     捲動進度 0 → 1 對應到第 1 幕 → 最後一幕。照片之間用「視窗轉場」(data-enter,見下方 enterType),
+     沒有設定的幕(拱形展示牆 → 禮盒)則是「放大穿越」:
      - 停留:目前這一幕慢慢往 --fx/--fy 焦點推進(說明文字在這時出現,速度最慢);
      - 穿越:接著加速放大、衝向鏡頭並消失,露出疊在後面的下一幕;
      - 下一幕在被露出的同時就開始慢慢推進,動作不中斷,像一路往前走。
@@ -149,8 +150,16 @@
     });
     // 每一幕的背景照片
     var imgs = scenes.map(function (s) { return s.querySelector('picture img'); });
-    // data-enter="turn":走進上一幕後「往右轉」就看到這一幕(不放大穿越,改成往右甩鏡頭)
-    var turnIn = scenes.map(function (s) { return s.getAttribute('data-enter') === 'turn'; });
+    // 視窗轉場:畫面像一扇視窗在整張照片上移動,在移得最快、最模糊的時候交棒給下一幕(data-enter 設在下一幕)
+    // - "turn":往右轉(台北門市 → 店內)。照片往左移、露出右邊的內容,下一幕再從照片左側移到焦點;轉得比較慢(TURN_SPAN)
+    // - "pan":往右移,和 turn 一樣但比較快(PAN_SPAN)
+    // - "forward":往前走。視窗朝這一幕的焦點(--fx/--fy)推近,推得最快時交棒,下一幕接著往前推(PAN_SPAN)
+    var enterType = scenes.map(function (s) { return s.getAttribute('data-enter'); });
+    var turnIn = enterType.map(function (t) { return t === 'turn' || t === 'pan'; });
+    var fwdIn = enterType.map(function (t) { return t === 'forward'; });
+    var PAN_SPAN = 0.5;   // 一般視窗轉場佔一幕的多少(剩下的是停留)
+    var FWD_ZOOM = 0.6;   // 往前走時,交棒前視窗再推近多少
+    var FWD_BLUR = 6;     // 往前走交棒時的動態模糊最多幾 px
     var PAN_BLUR = 26;    // 甩鏡頭時水平動態模糊最多幾 px
     var TURN_ZOOM = 0.35; // 轉頭時照片多放大多少(放大後左右才有多的內容可以移動,照片邊緣不會露出來)
     var panBlur = document.querySelector('#pan-blur feGaussianBlur');
@@ -174,7 +183,9 @@
     var TOTAL = HOLD;     // 整段 banner 的捲動長度(以「一幕」為單位)
     for (var w = 0; w < N - 1; w++) TOTAL += weights[w];
     // 換到第 i 幕的過程佔多長:往右轉的比較長(慢),其他是放大穿越
-    var span = scenes.map(function (s, i) { return turnIn[i] ? TURN_SPAN : FADE; });
+    var span = enterType.map(function (t) {
+      return t === 'turn' ? TURN_SPAN : t === 'pan' || t === 'forward' ? PAN_SPAN : FADE;
+    });
     // 和下一幕用同一張背景(展示牆 → 禮盒幕):換幕時背景不中斷,只換禮盒
     var sameBgNext = imgs.map(function (img, i) {
       var next = imgs[i + 1];
@@ -301,11 +312,13 @@
         var rush = leave * leave;                         // 先慢後快,越衝越快
         var turnThis = turnIn[i] && !still;                 // 這一幕是「右轉」之後看到的畫面
         var turnNext = i < N - 1 && turnIn[i + 1] && !still; // 走進這一幕後要往右轉
+        var fwdThis = fwdIn[i] && !still;                    // 這一幕是往前走過來的
+        var fwdNext = i < N - 1 && fwdIn[i + 1] && !still;   // 這一幕之後要往前走
         var arrive = clamp((pos - (i - span[i])) / span[i], 0, 1);
         // 穿越後段才變透明,前段是純放大;
-        // 右轉時,這一張在動態模糊最強的那一段(轉到一半)才淡掉,交棒給下一張
+        // 視窗轉場時,這一張在移得最快、最模糊的那一段(轉場到一半)才淡掉,交棒給下一張
         var opacity = still ? 1 - leave
-          : turnNext ? 1 - smooth(clamp((leave - 0.35) / 0.3, 0, 1))
+          : turnNext || fwdNext ? 1 - smooth(clamp((leave - 0.35) / 0.3, 0, 1))
           : 1 - clamp((leave - 0.35) / 0.65, 0, 1);
         scene.style.opacity = opacity.toFixed(3);
         scene.style.zIndex = N - i;
@@ -323,27 +336,42 @@
         var img = imgs[i];
         if (img) {
           // 往下捲就一直放大(走近);同一張背景的幕之間不穿越;要右轉時不穿越,只再往前走一點
-          var flyThis = !still && !sameBgNext[i] && !turnNext;
+          var flyThis = !still && !sameBgNext[i] && !turnNext && !fwdNext;
           // 轉頭:放大一點,再把焦點往右推(照片往左移);下一張從照片左側(焦點 0%)移到它的焦點
           var extra = 0;
           var focus = null;
           if (turnNext || turnThis) {
             var f = focusOf(i);
-            if (turnNext) {
+            if (turnThis && arrive < 1) {
+              // 剛被交棒:從照片左側(放大一點才有空間移)移到焦點,同時慢慢回到平常的大小
+              var a = smooth(arrive);
+              extra = TURN_ZOOM * (passes[i] ? 1 : 1 - a);
+              focus = (f[0] * a) + '% ' + f[1] + '%';
+            } else if (turnNext && leave > 0) {
+              // 要交棒給下一幕:放大一點,焦點往右推到照片右緣(照片往左移)
               var p = smooth(leave);
-              extra = TURN_ZOOM * p;
+              var from = turnThis && passes[i] ? TURN_ZOOM : 0;
+              extra = from + (TURN_ZOOM - from) * p;
               focus = (f[0] + (100 - f[0]) * p) + '% ' + f[1] + '%';
-            } else {
-              extra = TURN_ZOOM;
-              focus = (f[0] * smooth(arrive)) + '% ' + f[1] + '%';
+            } else if (turnThis && passes[i]) {
+              extra = TURN_ZOOM;   // 不停留的幕(4b)維持轉過來時的大小,直接往前走
             }
+          }
+          // 往前走:視窗朝焦點推近(先慢後快、再收),推到一半交棒;交棒前後兩張都帶一點模糊
+          var fwdBlur = 0;
+          if (fwdNext && leave > 0) {
+            extra += FWD_ZOOM * smooth(leave);
+            fwdBlur = Math.sin(Math.PI * leave) * FWD_BLUR;
+          }
+          if (fwdThis && arrive < 1) {
+            fwdBlur = Math.max(fwdBlur, Math.sin(Math.PI * arrive) * FWD_BLUR);
           }
           img.style.objectPosition = focus || '';
           img.style.transformOrigin = focus || '';
           var scale = still ? BASE
             : baseScale(i, pos) + extra + (flyThis ? FLY * rush : 0);
           img.style.transform = 'scale(' + scale.toFixed(4) + ')';
-          var blur = flyThis ? leave * BLUR : 0;          // 衝過去時帶一點動態模糊
+          var blur = flyThis ? leave * BLUR : fwdBlur;    // 衝過去 / 往前走交棒時帶一點動態模糊
           img.style.filter = blur > 0.3 ? 'blur(' + blur.toFixed(1) + 'px)' : '';
         }
 

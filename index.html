@@ -131,9 +131,11 @@
          往下捲動時,從門市外觀一路推進到店內、再到甜點。
          - 每一幕是一個 <figure class="walk-scene">,照順序排列;增減幕數時,
            同步修改 css/style.css 裡 .walk 的 --scenes。
-         - 圖片放在 images/walk/:01.webp(桌機 16:9)、01-m.webp(手機 9:16)……
+         - 圖片放在 images/walk/:01.webp……(16:9,桌機手機共用;手機只顯示中間一段,
+           視窗轉場時才有左右的內容可以移動)
          - --fx / --fy:畫面放大時「往哪裡推進」的焦點(桌機);--mx / --my 為手機版。
-         - 換幕方式:預設是「放大穿越」;figure 加 data-enter="turn" 則改成從上一幕「往右轉」過來。
+         - 換幕方式(視窗轉場,設在換進來的那一幕):data-enter="forward" 視窗往前推近焦點後交棒;
+           data-enter="turn" 往右轉(照片往左移);沒寫則是「放大穿越」。
          - 走進店內的 7 幕(1~4、4b、5、6)為 AI 生成的示意圖;
            最後 4 幕是店內半空中旋轉的 3D 禮盒,依官網照片製作(樣式在 css/style.css 的 .gift3d)。
            (旅人蛋糕、得獎達克瓦茲移到品牌故事下方的「招牌甜點」。) -->
@@ -143,24 +145,21 @@
         <!-- 1 門市外觀(開場) -->
         <figure class="walk-scene walk-scene--intro" style="--fx:47%; --fy:43%; --mx:50%; --my:43%">
           <picture>
-            <source media="(max-width: 760px)" srcset="images/walk/01-m.webp" width="720" height="1280">
             <img src="images/walk/01.webp" width="1920" height="1080" fetchpriority="high"
                  alt="門市外觀示意:白色外牆、長椅、玻璃門與開著白花的灌木">
           </picture>
         </figure>
 
         <!-- 2 走近門口 -->
-        <figure class="walk-scene" style="--fx:47%; --fy:39%; --mx:50%; --my:39%">
+        <figure class="walk-scene" data-enter="forward" style="--fx:47%; --fy:39%; --mx:50%; --my:39%">
           <picture>
-            <source media="(max-width: 760px)" srcset="images/walk/02-m.webp" width="720" height="1280">
             <img src="images/walk/02.webp" width="1920" height="1080" alt="走近門口示意:玻璃門內透出溫暖燈光">
           </picture>
         </figure>
 
         <!-- 3 站在門前 -->
-        <figure class="walk-scene" style="--fx:48%; --fy:45%; --mx:50%; --my:45%">
+        <figure class="walk-scene" data-enter="forward" style="--fx:48%; --fy:45%; --mx:50%; --my:45%">
           <picture>
-            <source media="(max-width: 760px)" srcset="images/walk/03-m.webp" width="720" height="1280">
             <img src="images/walk/03.webp" width="1920" height="1080" alt="站在玻璃門前示意:看見店內的吊燈與沙發">
           </picture>
           <figcaption>
@@ -171,8 +170,8 @@
           </figcaption>
         </figure>
 
-        <!-- 4 推門進入(這一幕和 4b 手機也用橫式原圖:往右轉時照片要往左移,左右需要有多的內容) -->
-        <figure class="walk-scene" style="--fx:52%; --fy:50%; --mx:50%; --my:50%">
+        <!-- 4 推門進入 -->
+        <figure class="walk-scene" data-enter="forward" style="--fx:52%; --fy:50%; --mx:50%; --my:50%">
           <picture>
             <img src="images/walk/04.webp" width="1920" height="1080" alt="推門進入示意:奶油色沙發、粉橘色紗簾與琥珀色吊燈">
           </picture>
@@ -196,17 +195,15 @@
         </figure>
 
         <!-- 5 店內全景 -->
-        <figure class="walk-scene" style="--fx:58%; --fy:40%; --mx:50%; --my:40%">
+        <figure class="walk-scene" data-enter="forward" style="--fx:58%; --fy:40%; --mx:50%; --my:40%">
           <picture>
-            <source media="(max-width: 760px)" srcset="images/walk/05-m.webp" width="720" height="1280">
             <img src="images/walk/05.webp" width="1920" height="1080" alt="店內全景示意:沙發區與發光的拱形展示牆">
           </picture>
         </figure>
 
         <!-- 6 拱形展示牆 -->
-        <figure class="walk-scene" style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
+        <figure class="walk-scene" data-enter="forward" style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
           <picture>
-            <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
             <img src="images/walk/06.webp" width="1920" height="1080" alt="拱形展示牆示意:壁龕裡的甜點與花卉禮盒">
           </picture>
           <figcaption>
@@ -227,7 +224,6 @@
         <figure class="walk-scene walk-gift"
                 style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
           <picture>
-            <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
             <img src="images/walk/06.webp" width="1920" height="1080" alt="" loading="lazy">
           </picture>
           <div class="gift3d gift--huaxu" aria-hidden="true">
@@ -261,7 +257,6 @@
         <figure class="walk-scene walk-gift"
                 style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
           <picture>
-            <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
             <img src="images/walk/06.webp" width="1920" height="1080" alt="" loading="lazy">
           </picture>
           <div class="gift3d gift--white" aria-hidden="true">
@@ -295,7 +290,6 @@
         <figure class="walk-scene walk-gift"
                 style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
           <picture>
-            <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
             <img src="images/walk/06.webp" width="1920" height="1080" alt="" loading="lazy">
           </picture>
           <div class="gift3d gift--vows" aria-hidden="true">
@@ -329,7 +323,6 @@
         <figure class="walk-scene walk-gift"
                 style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
           <picture>
-            <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
             <img src="images/walk/06.webp" width="1920" height="1080" alt="" loading="lazy">
           </picture>
           <div class="gift3d gift--newyear" aria-hidden="true">
