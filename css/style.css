@@ -44,6 +44,8 @@
   --footer-bar: #9c704c;        /* 頁尾最下方色條 */
   --brand-btn: #9c704c;         /* 官網的咖啡色長方形按鈕(首頁開場) */
   --brand-btn-hover: #85603f;
+  --logo-brown: #835e35;        /* 品牌標誌的咖啡色(取自描下來的標誌) */
+  --logo-veil: 247, 241, 234;   /* 開場文字後面的奶油色光暈(RGB) */
 
   /* 待補標記 */
   --todo-bg: #fbe7c6;
@@ -559,14 +561,13 @@ a.announcement-item:hover {
     linear-gradient(to right, rgba(40, 26, 18, 0.55) 0%, rgba(40, 26, 18, 0.2) 40%, rgba(40, 26, 18, 0) 65%);
 }
 
-/* 開場那一幕:文字置中,改成中間稍暗,讓白字看得清楚 */
+/* 開場那一幕:中間一圈淡淡的奶油色光暈,咖啡色的標誌字才清楚(像品牌主視覺的淺色底) */
 .walk-scene--intro::after {
   background:
-    radial-gradient(ellipse 46% 52% at 50% 50%, rgba(40, 26, 18, 0.6) 0%, rgba(40, 26, 18, 0.3) 60%, rgba(40, 26, 18, 0) 100%),
-    linear-gradient(to top, rgba(40, 26, 18, 0.35) 0%, rgba(40, 26, 18, 0) 35%);
+    radial-gradient(ellipse 42% 54% at 50% 50%, rgba(var(--logo-veil), 0.95) 0%, rgba(var(--logo-veil), 0.84) 50%, rgba(var(--logo-veil), 0) 100%);
 }
 
-/* 開場文字:照官網風格置中排版 */
+/* 開場文字:置中 */
 .walk-intro {
   position: absolute;
   inset: 0;
@@ -574,7 +575,7 @@ a.announcement-item:hover {
   align-items: center;
   justify-content: center;
   padding: 0 var(--gutter) 56px;
-  color: #ffffff;
+  color: var(--logo-brown);
   text-align: center;
   pointer-events: none;
   will-change: opacity, transform;
@@ -582,52 +583,27 @@ a.announcement-item:hover {
 
 .hero-box {
   pointer-events: auto;
-  text-shadow: 0 1px 12px rgba(40, 26, 18, 0.35);
 }
 
-/* [ 法式手工甜點 ] */
-.hero-kicker {
-  margin: 0 0 18px;
-  font-family: var(--font-ui);
-  font-size: 15px;
-  letter-spacing: 0.35em;
-  color: rgba(255, 255, 255, 0.9);
+/* 標題:法絨品牌標誌(從品牌主視覺描下來的圖,不用字型拼) */
+.hero-logo {
+  margin: 0 0 30px;
+  line-height: 0;
 }
 
-.hero-title {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 0 0 22px;
-  color: inherit;
-}
-
-.hero-en {
-  font-family: "Lora", var(--font-latin);
-  font-weight: 600;
-  font-size: clamp(3rem, 2rem + 4vw, 5.4rem);
-  line-height: 1;
-  letter-spacing: 0.16em;
-  margin-right: -0.16em;  /* 抵掉最後一個字母的字距,讓字真正置中 */
-}
-
-/* — 法 絨 PATISSERIE — */
-.hero-sub {
-  margin-top: 16px;
-  font-family: var(--font-ui);
-  font-size: clamp(15px, 0.85rem + 0.3vw, 18px);
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  color: rgba(255, 255, 255, 0.92);
+.hero-logo img {
+  width: clamp(240px, 12rem + 14vw, 440px);
+  height: auto;
+  margin: 0 auto;
 }
 
 .hero-tagline {
-  margin: 0 auto 30px;
+  margin: 0 auto 28px;
   font-family: var(--font-ui);
   font-size: 16px;
   line-height: 1.9;
   letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--nav-ink);
 }
 
 .hero-actions {
@@ -660,14 +636,28 @@ a.announcement-item:hover {
 }
 
 .hero-btn--line {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.85);
+  background: transparent;
+  border-color: var(--brand-btn);
+  color: var(--brand-btn);
 }
 
 .hero-btn--line:hover {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: var(--nav-ink);
+  background: var(--brand-btn);
+  border-color: var(--brand-btn);
+  color: #ffffff;
+}
+
+/* 只給螢幕閱讀器與搜尋引擎看的文字 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* 每一幕的說明文字 */
@@ -1733,17 +1723,11 @@ a.announcement-item:hover {
 
   .walk-scene--intro::after {
     background:
-      radial-gradient(ellipse 80% 45% at 50% 50%, rgba(40, 26, 18, 0.6) 0%, rgba(40, 26, 18, 0.3) 60%, rgba(40, 26, 18, 0) 100%),
-      linear-gradient(to top, rgba(40, 26, 18, 0.35) 0%, rgba(40, 26, 18, 0) 35%);
+      radial-gradient(ellipse 85% 44% at 50% 50%, rgba(var(--logo-veil), 0.95) 0%, rgba(var(--logo-veil), 0.84) 55%, rgba(var(--logo-veil), 0) 100%);
   }
 
   .walk-intro {
     padding-bottom: 72px;
-  }
-
-  .hero-kicker {
-    font-size: 13px;
-    margin-bottom: 14px;
   }
 
   .hero-tagline {
