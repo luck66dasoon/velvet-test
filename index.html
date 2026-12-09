@@ -55,22 +55,47 @@
          - 每一幕是一個 <figure class="walk-scene">,照順序排列;增減幕數時,
            同步修改 css/style.css 裡 .walk 的 --scenes。
          - 圖片放在 images/walk/:01.webp(桌機 16:9)、01-m.webp(手機 9:16)……
-         - --fx / --fy:畫面放大時「往哪裡推進」的焦點(桌機);--mx / --my 為手機版。 -->
+         - --fx / --fy:畫面放大時「往哪裡推進」的焦點(桌機);--mx / --my 為手機版。
+         - 第 1~7 幕(走進店內的過程)為 AI 生成的示意圖;第 8、9 幕為官網實拍商品照。 -->
     <section class="walk" id="walk" aria-label="走進法絨:從門市外觀到店內與甜點">
       <div class="walk-stage">
 
-        <figure class="walk-scene" style="--fx:60%; --fy:28%; --mx:35%; --my:30%">
+        <!-- 1 門市外觀(開場) -->
+        <figure class="walk-scene" style="--fx:47%; --fy:43%; --mx:50%; --my:43%">
           <picture>
             <source media="(max-width: 760px)" srcset="images/walk/01-m.webp" width="720" height="1280">
             <img src="images/walk/01.webp" width="1920" height="1080" fetchpriority="high"
-                 alt="法絨台北門市外觀:白色外牆、長椅與印有 VELVET PATISSERIE 的玻璃窗">
+                 alt="門市外觀示意:白色外牆、長椅、玻璃門與開著白花的灌木">
           </picture>
         </figure>
 
-        <figure class="walk-scene" style="--fx:42%; --fy:55%; --mx:50%; --my:55%">
+        <!-- 2 走近門口 -->
+        <figure class="walk-scene" style="--fx:47%; --fy:39%; --mx:50%; --my:39%">
           <picture>
             <source media="(max-width: 760px)" srcset="images/walk/02-m.webp" width="720" height="1280">
-            <img src="images/walk/02.webp" width="1920" height="1080" alt="台北門市店內的沙發座位區與布幔">
+            <img src="images/walk/02.webp" width="1920" height="1080" alt="走近門口示意:玻璃門內透出溫暖燈光">
+          </picture>
+        </figure>
+
+        <!-- 3 站在門前 -->
+        <figure class="walk-scene" style="--fx:48%; --fy:45%; --mx:50%; --my:45%">
+          <picture>
+            <source media="(max-width: 760px)" srcset="images/walk/03-m.webp" width="720" height="1280">
+            <img src="images/walk/03.webp" width="1920" height="1080" alt="站在玻璃門前示意:看見店內的吊燈與沙發">
+          </picture>
+          <figcaption>
+            <div class="container">
+              <p class="eyebrow">Welcome</p>
+              <h2>歡迎光臨</h2>
+            </div>
+          </figcaption>
+        </figure>
+
+        <!-- 4 推門進入 -->
+        <figure class="walk-scene" style="--fx:52%; --fy:50%; --mx:50%; --my:50%">
+          <picture>
+            <source media="(max-width: 760px)" srcset="images/walk/04-m.webp" width="720" height="1280">
+            <img src="images/walk/04.webp" width="1920" height="1080" alt="推門進入示意:奶油色沙發、粉橘色紗簾與琥珀色吊燈">
           </picture>
           <figcaption>
             <div class="container">
@@ -81,38 +106,49 @@
           </figcaption>
         </figure>
 
-        <figure class="walk-scene" style="--fx:33%; --fy:58%; --mx:49%; --my:60%">
+        <!-- 5 店內全景 -->
+        <figure class="walk-scene" style="--fx:58%; --fy:40%; --mx:50%; --my:40%">
           <picture>
-            <source media="(max-width: 760px)" srcset="images/walk/03-m.webp" width="720" height="1280">
-            <img src="images/walk/03.webp" width="1920" height="1080" alt="拱形展示牆上的喜餅禮盒與甜點">
+            <source media="(max-width: 760px)" srcset="images/walk/05-m.webp" width="720" height="1280">
+            <img src="images/walk/05.webp" width="1920" height="1080" alt="店內全景示意:沙發區與發光的拱形展示牆">
+          </picture>
+        </figure>
+
+        <!-- 6 拱形展示牆 -->
+        <figure class="walk-scene" style="--fx:34%; --fy:55%; --mx:50%; --my:55%">
+          <picture>
+            <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
+            <img src="images/walk/06.webp" width="1920" height="1080" alt="拱形展示牆示意:壁龕裡的甜點與花卉禮盒">
           </picture>
           <figcaption>
             <div class="container">
               <p class="eyebrow">Gift Boxes</p>
               <h2>禮盒陳列</h2>
-              <p>拱形展示牆上的喜餅禮盒與甜點。</p>
+              <p>喜餅、彌月與新年禮盒。</p>
             </div>
           </figcaption>
         </figure>
 
-        <figure class="walk-scene" style="--fx:56%; --fy:58%; --mx:55%; --my:60%">
+        <!-- 7 展示台上的禮盒 -->
+        <figure class="walk-scene" style="--fx:68%; --fy:52%; --mx:50%; --my:52%">
           <picture>
-            <source media="(max-width: 760px)" srcset="images/walk/04-m.webp" width="720" height="1280">
-            <img src="images/walk/04.webp" width="1920" height="1080" alt="高雄門市的甜點展示櫃">
+            <source media="(max-width: 760px)" srcset="images/walk/07-m.webp" width="720" height="1280">
+            <img src="images/walk/07.webp" width="1920" height="1080" alt="展示台示意:花卉圖案禮盒、乾燥花與香氛蠟燭">
           </picture>
           <figcaption>
             <div class="container">
-              <p class="eyebrow">Kaohsiung Store</p>
-              <h2>高雄門市</h2>
-              <p>高雄市鼓山區美術南二路33號</p>
+              <p class="eyebrow">Wedding</p>
+              <h2>喜餅禮盒</h2>
+              <p>多款系列,提供預約喜餅試吃。</p>
             </div>
           </figcaption>
         </figure>
 
+        <!-- 8 商品:旅人蛋糕(官網實拍) -->
         <figure class="walk-scene" style="--fx:50%; --fy:45%; --mx:50%; --my:45%">
           <picture>
-            <source media="(max-width: 760px)" srcset="images/walk/05-m.webp" width="720" height="1280">
-            <img src="images/walk/05.webp" width="1920" height="1080" alt="白色甜點台上的巧克力旅人蛋糕">
+            <source media="(max-width: 760px)" srcset="images/walk/08-m.webp" width="720" height="1280">
+            <img src="images/walk/08.webp" width="1920" height="1080" alt="白色甜點台上的巧克力旅人蛋糕">
           </picture>
           <figcaption>
             <div class="container">
@@ -123,10 +159,11 @@
           </figcaption>
         </figure>
 
+        <!-- 9 商品:得獎達克瓦茲(官網實拍) -->
         <figure class="walk-scene" style="--fx:44%; --fy:52%; --mx:40%; --my:50%">
           <picture>
-            <source media="(max-width: 760px)" srcset="images/walk/06-m.webp" width="720" height="1280">
-            <img src="images/walk/06.webp" width="1920" height="1080" alt="玫瑰達克瓦茲">
+            <source media="(max-width: 760px)" srcset="images/walk/09-m.webp" width="720" height="1280">
+            <img src="images/walk/09.webp" width="1920" height="1080" alt="玫瑰達克瓦茲">
           </picture>
           <figcaption>
             <div class="container">

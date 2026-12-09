@@ -349,7 +349,7 @@ button:focus-visible {
    往下捲時由 js/main.js 依捲動進度切換場景、放大推進。
    場景數量改變時,把 --scenes 改成新的數量即可。 */
 .walk {
-  --scenes: 6;
+  --scenes: 9;
   --stage-h: calc(100vh - var(--header-h));
   position: relative;
   background: var(--cocoa);
@@ -363,7 +363,7 @@ button:focus-visible {
 
 /* 有 JS 時才拉長區塊,沒有 JS 就只顯示第一幕 */
 .js .walk {
-  height: calc(var(--stage-h) + var(--scenes) * 75vh);
+  height: calc(var(--stage-h) + var(--scenes) * 65vh);
 }
 
 .walk-stage {
