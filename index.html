@@ -12,10 +12,11 @@
   <meta property="og:title" content="法絨 Velvet Patisserie|法式手工甜點">
   <meta property="og:description" content="嚴選台、日、法優質食材,以傳統手工做出典雅耐吃的法式甜點。喜餅禮盒、彌月禮盒、新年禮盒。">
   <meta property="og:type" content="website">
-  <!-- 【待補】有分享預覽圖後取消註解,建議 1200×630:
-  <meta property="og:image" content="images/og-image.jpg"> -->
+  <!-- 上線後建議改成完整網址,例如 https://<網域>/images/og-image.jpg -->
+  <meta property="og:image" content="images/og-image.jpg">
 
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,8 +29,8 @@
   <!-- ===== 頁首導覽 ===== -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <!-- 【待補】有 LOGO 檔後,可把下面文字標誌換成 <img src="images/logo.svg" alt="法絨 Velvet Patisserie"> -->
       <a class="brand" href="#top" aria-label="法絨 Velvet Patisserie 回到頁首">
+        <img class="brand-logo" src="images/logo.png" alt="" width="461" height="600">
         <span class="brand-en">velvet</span>
         <span class="brand-zh">法絨</span>
       </a>
@@ -65,23 +66,18 @@
           </div>
         </div>
 
-        <!-- 【待補】主視覺照片:建議 1200×1500 直式,放到 images/hero.jpg 後,
-             把下面整個 <div class="placeholder ..."> 換成:
-             <img class="hero-img" src="images/hero.jpg" alt="【照片描述】"> -->
-        <div class="placeholder placeholder-hero reveal" role="img" aria-label="主視覺照片待補">
-          <span>【待補:主視覺照片】<small>建議 1200×1500 直式</small></span>
-        </div>
+        <img class="hero-img reveal" src="images/hero.webp" width="960" height="1200"
+             alt="白色甜點台上的柳橙巧克力旅人蛋糕">
+
       </div>
     </section>
 
     <!-- ===== 品牌故事 ===== -->
     <section class="section story" id="story">
       <div class="container story-inner">
-        <!-- 【待補】品牌故事照片(例如主廚或製作過程):放到 images/story.jpg 後換成
-             <img class="story-img" src="images/story.jpg" alt="【照片描述】"> -->
-        <div class="placeholder placeholder-story reveal" role="img" aria-label="品牌故事照片待補">
-          <span>【待補:品牌故事照片】<small>建議 1200×900 橫式</small></span>
-        </div>
+        <img class="story-img reveal" src="images/story.webp" width="1200" height="900" loading="lazy"
+             alt="麵粉、奶油、雞蛋與檸檬等甜點食材">
+
 
         <div class="story-text reveal">
           <p class="eyebrow">Our Story</p>
@@ -124,10 +120,9 @@
         <!-- 每一張卡片是一個系列。要增加就複製一整個 <article>,要減少就刪掉 -->
         <div class="card-grid">
           <article class="card reveal">
-            <!-- 【待補】照片放好後換成 <img class="card-img" src="images/wedding.jpg" alt="喜餅禮盒"> -->
-            <div class="placeholder placeholder-card" role="img" aria-label="喜餅禮盒照片待補">
-              <span>【待補:喜餅禮盒照片】<small>建議 800×800 正方形</small></span>
-            </div>
+            <img class="card-img" src="images/wedding.webp" width="800" height="600" loading="lazy"
+                 alt="新娘捧著花續喜餅禮盒,身旁擺著花束">
+
             <div class="card-body">
               <p class="card-en">Wedding</p>
               <h3 class="card-title">喜餅禮盒</h3>
@@ -136,9 +131,9 @@
           </article>
 
           <article class="card reveal">
-            <div class="placeholder placeholder-card" role="img" aria-label="彌月禮盒照片待補">
-              <span>【待補:彌月禮盒照片】<small>建議 800×800 正方形</small></span>
-            </div>
+            <img class="card-img" src="images/baby.webp" width="800" height="600" loading="lazy"
+                 alt="星語系列彌月禮盒與餅乾">
+
             <div class="card-body">
               <p class="card-en">Baby Shower</p>
               <h3 class="card-title">彌月禮盒</h3>
@@ -147,15 +142,38 @@
           </article>
 
           <article class="card reveal">
-            <div class="placeholder placeholder-card" role="img" aria-label="新年禮盒照片待補">
-              <span>【待補:新年禮盒照片】<small>建議 800×800 正方形</small></span>
-            </div>
+            <img class="card-img" src="images/newyear.webp" width="800" height="600" loading="lazy"
+                 alt="2027 新年系列禮盒">
+
             <div class="card-body">
               <p class="card-en">New Year</p>
               <h3 class="card-title">新年禮盒</h3>
               <p>2027 新年系列禮盒,另設新年企業專區,適合送禮與企業採購。</p>
             </div>
           </article>
+        </div>
+
+        <!-- 喜餅系列 -->
+        <div class="series reveal">
+          <h3 class="series-title">喜餅系列</h3>
+          <div class="series-grid">
+            <figure>
+              <img src="images/wedding-huayue.webp" width="800" height="600" loading="lazy" alt="花約喜餅禮盒">
+              <figcaption>花約</figcaption>
+            </figure>
+            <figure>
+              <img src="images/wedding-huaxu.webp" width="800" height="600" loading="lazy" alt="花續喜餅禮盒">
+              <figcaption>花續</figcaption>
+            </figure>
+            <figure>
+              <img src="images/wedding-white.webp" width="800" height="600" loading="lazy" alt="純白婚禮喜餅禮盒">
+              <figcaption>純白婚禮</figcaption>
+            </figure>
+            <figure>
+              <img src="images/wedding-vows.webp" width="800" height="600" loading="lazy" alt="嫣紅誓約喜餅禮盒">
+              <figcaption>嫣紅誓約</figcaption>
+            </figure>
+          </div>
         </div>
 
         <!-- 企業合作與線上訂購 -->
@@ -181,6 +199,11 @@
         <div class="shop-grid">
           <!-- 台北門市 -->
           <article class="shop reveal">
+            <div class="shop-photos">
+              <img src="images/store-taipei-1.webp" width="1200" height="800" loading="lazy" alt="台北門市內部的拱形展示牆與禮盒">
+              <img src="images/store-taipei-2.webp" width="600" height="600" loading="lazy" alt="台北門市的沙發座位區">
+              <img src="images/store-taipei-3.webp" width="600" height="600" loading="lazy" alt="台北門市的白色外牆與植栽">
+            </div>
             <h3 class="shop-name">台北門市</h3>
             <dl class="contact-list">
               <div>
@@ -201,6 +224,11 @@
 
           <!-- 高雄門市 -->
           <article class="shop reveal">
+            <div class="shop-photos">
+              <img src="images/store-kaohsiung-1.webp" width="1200" height="800" loading="lazy" alt="高雄門市的甜點展示櫃">
+              <img src="images/store-kaohsiung-2.webp" width="600" height="600" loading="lazy" alt="高雄門市的粉色座位區">
+              <img src="images/store-kaohsiung-3.webp" width="600" height="600" loading="lazy" alt="高雄門市櫃台上的乾燥花">
+            </div>
             <h3 class="shop-name">高雄門市</h3>
             <dl class="contact-list">
               <div>
@@ -243,9 +271,8 @@
   <!-- ===== 頁尾 ===== -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a class="brand brand-footer" href="#top">
-        <span class="brand-en">velvet</span>
-        <span class="brand-zh">法絨</span>
+      <a class="footer-logo" href="#top">
+        <img src="images/logo-cream.png" width="461" height="600" loading="lazy" alt="法絨 Velvet Patisserie">
       </a>
       <nav class="footer-nav" aria-label="頁尾導覽">
         <a href="#story">品牌故事</a>

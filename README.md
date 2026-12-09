@@ -2,7 +2,7 @@
 
 「法絨 Velvet Patisserie」法式手工甜點的一頁式品牌形象網站(第一版)。純靜態網頁,不需要任何建置工具,直接用瀏覽器打開 `index.html` 就能看。
 
-文字內容(品牌故事、禮盒系列、門市資訊、社群連結、公司資訊)依現有官網 <https://www.velvet.com.tw/> 整理;線上訂購仍導向官網。
+文字內容(品牌故事、禮盒系列、門市資訊、社群連結、公司資訊)與 LOGO、照片,都取自現有官網 <https://www.velvet.com.tw/>(2026-12-09 取得);線上訂購仍導向官網。
 
 > 目前尚未上線、尚未推到 GitHub。
 
@@ -15,50 +15,41 @@ velvet/
 │   └── style.css     版面與配色(顏色集中在最上方 :root)
 ├── js/
 │   └── main.js       手機選單、捲動效果、頁尾年份
-├── images/
-│   └── favicon.svg   暫用的網站小圖示
+├── images/           LOGO 與照片(見下方「圖片」)
 ├── README.md         本說明
 └── CLAUDE.md         給 Claude 的專案工作準則
 ```
 
 ## 網頁區塊
 
-1. **頁首導覽**:文字標誌 + 選單 + 「線上訂購」(連到官網;手機版為漢堡選單)
+1. **頁首導覽**:LOGO + 文字標誌 + 選單 + 「線上訂購」(連到官網;手機版為漢堡選單)
 2. **主視覺**:品牌名稱、標語、兩顆按鈕、主視覺照片
 3. **品牌故事**(`#story`):主廚 Vicky 的故事 + 嚴選食材(日本麵粉、法國奶油、台灣在地風味)
-4. **禮盒系列**(`#products`):喜餅、彌月、新年三張卡片 + 企業合作橫條
-5. **門市資訊**(`#contact`):台北、高雄門市的地址、營業時間、電話、Google 地圖連結,以及 IG / FB / LINE
-6. **頁尾**:公司名稱、統一編號、食品業者登錄字號
+4. **禮盒系列**(`#products`):喜餅、彌月、新年三張卡片 + 喜餅系列(花約、花續、純白婚禮、嫣紅誓約)+ 企業合作橫條
+5. **門市資訊**(`#contact`):台北、高雄門市各 3 張照片、地址、營業時間、電話、Google 地圖連結,以及 IG / FB / LINE
+6. **頁尾**:LOGO、公司名稱、統一編號、食品業者登錄字號
 
 > 官網上的門市營業時間、禮盒系列若有變動,記得同步修改 `index.html`。
 
-## 待補內容
+## 圖片
 
-目前只剩**照片與 LOGO** 還沒有素材,都用 **【待補:…】** 標記(淺橘底色、虛線框),很容易看出來。
-上線前請在 `index.html` 搜尋 `【待補`,逐一換掉:
+全部取自官網,已裁掉橫幅上的文字與按鈕,並壓縮成 WebP(全部合計約 900 KB)。
 
-| 項目 | 位置 |
-| --- | --- |
-| 主視覺照片 | 主視覺 |
-| 品牌故事照片 | 品牌故事 |
-| 喜餅 / 彌月 / 新年禮盒照片 | 禮盒系列 |
-| 社群分享預覽圖 | `<head>` 的 `og:image`(目前是註解) |
-| LOGO | 頁首(目前是文字標誌) |
+| 檔名 | 用途 | 尺寸 |
+| --- | --- | --- |
+| `logo.png` / `logo-cream.png` | LOGO(原色 / 米白色,米白用在深色頁尾) | 461×600 |
+| `favicon.png` | 瀏覽器分頁小圖示、手機主畫面圖示 | 180×180 |
+| `hero.webp` | 主視覺 | 960×1200 |
+| `story.webp` | 品牌故事(食材) | 1200×900 |
+| `wedding.webp`、`baby.webp`、`newyear.webp` | 喜餅 / 彌月 / 新年禮盒卡片 | 800×600 |
+| `wedding-huayue.webp`、`wedding-huaxu.webp`、`wedding-white.webp`、`wedding-vows.webp` | 喜餅系列 | 800×600 |
+| `store-taipei-1~3.webp`、`store-kaohsiung-1~3.webp` | 門市照片(第 1 張為大圖) | 1200×800 / 600×600 |
+| `og-image.jpg` | 社群分享預覽圖 | 1200×630 |
 
-### 換上照片
+### 換照片
 
-1. 把照片放進 `images/`,建議檔名與尺寸:
-
-   | 檔名 | 用途 | 建議尺寸 |
-   | --- | --- | --- |
-   | `hero.jpg` | 主視覺 | 1200×1500 直式 |
-   | `story.jpg` | 品牌故事 | 1200×900 橫式 |
-   | `wedding.jpg`、`baby.jpg`、`newyear.jpg` | 喜餅 / 彌月 / 新年禮盒卡片 | 800×800 正方形 |
-   | `og-image.jpg` | 社群分享預覽圖 | 1200×630 |
-   | `logo.svg` 或 `logo.png` | LOGO | 依設計 |
-
-2. 在 `index.html` 找到對應的 `<div class="placeholder ...">`,照它上方註解寫的 `<img ...>` 整段替換即可。
-3. 照片建議先壓縮(例如用 [Squoosh](https://squoosh.app/)),單張控制在 300 KB 以內,手機開起來比較快。
+把新照片放進 `images/`(建議沿用同樣的檔名與比例),再到 `index.html` 改對應 `<img>` 的 `src` 與 `alt`。
+照片建議先壓縮(例如用 [Squoosh](https://squoosh.app/)),單張控制在 300 KB 以內,手機開起來比較快。
 
 ## 本機預覽
 
@@ -81,6 +72,7 @@ velvet/
 
 3. 到 repo 的 **Settings → Pages**,Source 選 **Deploy from a branch**,Branch 選 `main`、資料夾選 `/ (root)`,按 Save。
 4. 約一兩分鐘後,網站會出現在 `https://<帳號>.github.io/velvet/`。
+   上線後把 `index.html` 裡 `og:image` 改成完整網址(例如 `https://<帳號>.github.io/velvet/images/og-image.jpg`),FB / LINE 分享才會顯示預覽圖。
 5. 若之後要綁自己的網域,在同一頁的 **Custom domain** 填入網域,並到網域商設定 DNS。
 
 之後只要修改檔案、commit、`git push`,網站就會自動更新。
