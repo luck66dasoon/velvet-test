@@ -152,8 +152,16 @@
     // data-enter="turn":走進上一幕後「往右轉」就看到這一幕(不放大穿越,改成往右甩鏡頭)
     var turnIn = scenes.map(function (s) { return s.getAttribute('data-enter') === 'turn'; });
     var PAN_BLUR = 26;    // 甩鏡頭時水平動態模糊最多幾 px
-    var PAN_DIR = 1;      // 甩鏡頭方向:1 = 上一張往右移出、下一張從左邊進來;-1 = 相反
+    var TURN_ZOOM = 0.35; // 轉頭時照片多放大多少(放大後左右才有多的內容可以移動,照片邊緣不會露出來)
     var panBlur = document.querySelector('#pan-blur feGaussianBlur');
+    // 每一幕照片的焦點(桌機用 --fx/--fy,手機用 --mx/--my),轉頭時從焦點往旁邊移
+    var narrow = window.matchMedia('(max-width: 760px)');
+    function focusOf(i) {
+      var st = scenes[i].style;
+      var x = parseFloat(st.getPropertyValue(narrow.matches ? '--mx' : '--fx'));
+      var y = parseFloat(st.getPropertyValue(narrow.matches ? '--my' : '--fy'));
+      return [isNaN(x) ? 50 : x, isNaN(y) ? 50 : y];
+    }
     // data-pass:這一幕不停留,直接走過去(只佔 PASS_WEIGHT 幕的捲動長度、等速)
     var PASS_WEIGHT = 0.6;
     var passes = scenes.map(function (s) { return s.hasAttribute('data-pass'); });
@@ -289,17 +297,19 @@
         var turnThis = turnIn[i] && !still;                 // 這一幕是「右轉」之後看到的畫面
         var turnNext = i < N - 1 && turnIn[i + 1] && !still; // 走進這一幕後要往右轉
         var arrive = clamp((pos - (i - span[i])) / span[i], 0, 1);
-        // 穿越後段才變透明,前段是純放大;右轉時兩張都保持不透明
+        // 穿越後段才變透明,前段是純放大;
+        // 右轉時,這一張在動態模糊最強的那一段(轉到一半)才淡掉,交棒給下一張
         var opacity = still ? 1 - leave
-          : turnNext ? 1 : 1 - clamp((leave - 0.35) / 0.65, 0, 1);
+          : turnNext ? 1 - smooth(clamp((leave - 0.35) / 0.3, 0, 1))
+          : 1 - clamp((leave - 0.35) / 0.65, 0, 1);
         scene.style.opacity = opacity.toFixed(3);
         scene.style.zIndex = N - i;
-        // 轉彎:像拿著相機甩鏡頭,這一張往旁邊滑出、下一張從另一邊接上(中間靠動態模糊連起來)
-        // PAN_DIR = 1:這一張往右移出、下一張從左邊進來;-1 則相反
-        var shift = turnThis && arrive < 1 ? -PAN_DIR * (1 - smooth(arrive)) * 100
-          : turnNext && leave > 0 ? PAN_DIR * smooth(leave) * 100 : 0;
-        scene.style.transform = shift ? 'translateX(' + shift.toFixed(2) + '%)' : '';
-        scene.style.filter = shift ? 'url(#pan-blur)' : '';
+        // 往右轉:像拿著相機往右甩鏡頭,畫面裡的東西往左移。
+        // 照片本身在框裡往左移(露出照片右邊的內容,不會整張滑走、露出邊緣),
+        // 轉到一半交棒給下一張,下一張接著從它的左側往左移到定位
+        var panning = (turnNext && leave > 0) || (turnThis && arrive < 1);
+        scene.style.transform = '';
+        scene.style.filter = panning ? 'url(#pan-blur)' : '';
         if (turnThis && arrive > 0 && arrive < 1) panAmount = arrive;
         // 還沒輪到(被上一幕完全擋住)或已經穿越完的幕隱藏,省效能
         var waiting = i > 0 && pos < i - span[i] - 0.02;
@@ -309,8 +319,24 @@
         if (img) {
           // 往下捲就一直放大(走近);同一張背景的幕之間不穿越;要右轉時不穿越,只再往前走一點
           var flyThis = !still && !sameBgNext[i] && !turnNext;
+          // 轉頭:放大一點,再把焦點往右推(照片往左移);下一張從照片左側(焦點 0%)移到它的焦點
+          var extra = 0;
+          var focus = null;
+          if (turnNext || turnThis) {
+            var f = focusOf(i);
+            if (turnNext) {
+              var p = smooth(leave);
+              extra = TURN_ZOOM * p;
+              focus = (f[0] + (100 - f[0]) * p) + '% ' + f[1] + '%';
+            } else {
+              extra = TURN_ZOOM;
+              focus = (f[0] * smooth(arrive)) + '% ' + f[1] + '%';
+            }
+          }
+          img.style.objectPosition = focus || '';
+          img.style.transformOrigin = focus || '';
           var scale = still ? BASE
-            : baseScale(i, pos) + (flyThis ? FLY * rush : turnNext ? 0.12 * smooth(leave) : 0);
+            : baseScale(i, pos) + extra + (flyThis ? FLY * rush : 0);
           img.style.transform = 'scale(' + scale.toFixed(4) + ')';
           var blur = flyThis ? leave * BLUR : 0;          // 衝過去時帶一點動態模糊
           img.style.filter = blur > 0.3 ? 'blur(' + blur.toFixed(1) + 'px)' : '';
