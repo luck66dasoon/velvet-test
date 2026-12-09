@@ -294,7 +294,8 @@
     // 背景照片隨捲動的放大倍率(不含穿越時的衝刺)
     function baseScale(i, pos) {
       var a = chainHead[i];
-      var s = BASE + zooms[a] * holdOf(a, pos);
+      // 第一幕從整張照片最寬的地方開始(不先放大),走得比較遠
+      var s = (a === 0 ? 1 : BASE) + zooms[a] * holdOf(a, pos);
       // 同一張背景連續好幾幕(展示牆 → 禮盒):停留結束後繼續慢慢放大,整串用同一個倍率,畫面不會跳
       if (sameBgNext[a]) s += CHAIN_ZOOM * Math.max(0, pos - (a + 1 - span[a + 1]));
       return s;
