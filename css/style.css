@@ -885,20 +885,6 @@ a.announcement-item:hover {
   padding: 0 6px;
 }
 
-.gift-more {
-  padding: 0 6px;
-  display: inline-block;
-  margin-top: 14px;
-  color: var(--caramel-dark);
-  font-size: 0.92rem;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-}
-
-.gift-more:hover {
-  color: var(--caramel);
-}
-
 @keyframes gift-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(calc(var(--hh) * -0.05)); }
@@ -1767,11 +1753,6 @@ a.announcement-item:hover {
 
   .walk-scene .gift-info .gift-desc {
     font-size: 0.82rem;
-  }
-
-  .gift-more {
-    margin-top: 6px;
-    font-size: 0.85rem;
   }
 
   .story-inner,
