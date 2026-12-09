@@ -124,6 +124,12 @@
     var turnIn = scenes.map(function (s) { return s.getAttribute('data-enter') === 'turn'; });
     var PAN_BLUR = 26;    // 甩鏡頭時水平動態模糊最多幾 px
     var panBlur = document.querySelector('#pan-blur feGaussianBlur');
+    // data-pass:這一幕不停留,直接走過去(只佔 PASS_WEIGHT 幕的捲動長度、等速)
+    var PASS_WEIGHT = 0.6;
+    var passes = scenes.map(function (s) { return s.hasAttribute('data-pass'); });
+    var weights = passes.map(function (p) { return p ? PASS_WEIGHT : 1; });
+    var TOTAL = HOLD;     // 整段 banner 的捲動長度(以「一幕」為單位)
+    for (var w = 0; w < N - 1; w++) TOTAL += weights[w];
     // 換到第 i 幕的過程佔多長:往右轉的比較長(慢),其他是放大穿越
     var span = scenes.map(function (s, i) { return turnIn[i] ? TURN_SPAN : FADE; });
     // 和下一幕用同一張背景(展示牆 → 禮盒幕):換幕時背景不中斷,只換禮盒
@@ -205,7 +211,20 @@
       var scrollable = walk.offsetHeight - stage.offsetHeight;
       var top = walk.getBoundingClientRect().top - header.offsetHeight;
       var p = scrollable > 0 ? clamp(-top / scrollable, 0, 1) : 0;
-      return p * (N - 1 + HOLD);              // 0 ~ N-1+HOLD,整數部分就是第幾幕
+      return p * TOTAL;                       // 0 ~ TOTAL(捲動長度,以「一幕」為單位)
+    }
+
+    // 捲動長度 → 畫面進度:一般幕套用「停留時慢、換幕時快」的節奏;
+    // data-pass 的幕不停留,用等速、較短的長度直接走過去
+    function toPos(r) {
+      for (var k = 0; k < N - 1; k++) {
+        if (r < weights[k]) {
+          var u = r / weights[k];
+          return k + (passes[k] ? u : rhythm(u));
+        }
+        r -= weights[k];
+      }
+      return N - 1 + rhythm(Math.min(r, HOLD));
     }
 
     // 第 i 幕「被換掉」的進度(0 → 1)
@@ -228,7 +247,7 @@
     }
 
     function draw(raw) {
-      var pos = rhythm(raw);
+      var pos = toPos(raw);
       var still = isStill();
 
       var smooth = function (x) { return x * x * (3 - 2 * x); }; // 起步、收尾都柔和

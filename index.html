@@ -58,9 +58,9 @@
          - --fx / --fy:畫面放大時「往哪裡推進」的焦點(桌機);--mx / --my 為手機版。
          - 換幕方式:預設是「放大穿越」;figure 加 data-enter="turn" 則改成從上一幕「往右轉」過來。
          - 走進店內的 7 幕(1~4、4b、5、6)為 AI 生成的示意圖;
-           接著 4 幕是店內半空中旋轉的 3D 禮盒,依官網照片製作(樣式在 css/style.css 的 .gift3d);
-           最後 2 幕為官網實拍商品照。 -->
-    <section class="walk" id="walk" aria-label="走進法絨:從門市外觀到店內與甜點">
+           最後 4 幕是店內半空中旋轉的 3D 禮盒,依官網照片製作(樣式在 css/style.css 的 .gift3d)。
+           (旅人蛋糕、得獎達克瓦茲移到品牌故事下方的「招牌甜點」。) -->
+    <section class="walk" id="walk" aria-label="走進法絨:從門市外觀到店內與禮盒">
       <div class="walk-stage">
 
         <!-- 1 門市外觀(開場) -->
@@ -110,8 +110,9 @@
         </figure>
 
         <!-- 4b 右轉看見展示區(data-enter="turn":走進台北門市那一幕後往右轉,就看到這裡;
-             換幕時像往右甩鏡頭,水平動態模糊用最下方的 #pan-blur;接著往右側的展示台走過去) -->
-        <figure class="walk-scene" data-enter="turn" style="--fx:76%; --fy:42%; --mx:62%; --my:45%">
+             換幕時像往右甩鏡頭,水平動態模糊用最下方的 #pan-blur;
+             data-pass:這一幕不停留,轉過來就直接往右側的展示台走過去) -->
+        <figure class="walk-scene" data-enter="turn" data-pass style="--fx:76%; --fy:42%; --mx:62%; --my:45%">
           <picture>
             <source media="(max-width: 760px)" srcset="images/walk/04b-m.webp" width="720" height="1280">
             <img src="images/walk/04b.webp" width="1920" height="1080" alt="右轉看見店內示意:沙發與茶几,遠處是粉橘色展示台與拱形壁龕">
@@ -287,37 +288,6 @@
           </figcaption>
         </figure>
 
-        <!-- 11 商品:旅人蛋糕(官網實拍) -->
-        <figure class="walk-scene" style="--fx:50%; --fy:45%; --mx:50%; --my:45%">
-          <picture>
-            <source media="(max-width: 760px)" srcset="images/walk/08-m.webp" width="720" height="1280">
-            <img src="images/walk/08.webp" width="1920" height="1080" alt="白色甜點台上的巧克力旅人蛋糕">
-          </picture>
-          <figcaption>
-            <div class="container">
-              <p class="eyebrow">Handmade</p>
-              <h2>法式手工甜點</h2>
-              <p>嚴選台、日、法優質食材,以傳統手工製作。</p>
-            </div>
-          </figcaption>
-        </figure>
-
-        <!-- 12 商品:得獎達克瓦茲(官網實拍) -->
-        <figure class="walk-scene" style="--fx:44%; --fy:52%; --mx:40%; --my:50%">
-          <picture>
-            <source media="(max-width: 760px)" srcset="images/walk/09-m.webp" width="720" height="1280">
-            <img src="images/walk/09.webp" width="1920" height="1080" alt="玫瑰達克瓦茲">
-          </picture>
-          <figcaption>
-            <div class="container">
-              <p class="eyebrow">Award</p>
-              <h2>得獎達克瓦茲</h2>
-              <p>2026 新味食潮獎 特別獎</p>
-              <a class="btn btn-primary" href="#products">探索禮盒</a>
-            </div>
-          </figcaption>
-        </figure>
-
         <!-- 開場文字(第一幕) -->
         <div class="walk-intro">
           <div class="container">
@@ -376,6 +346,30 @@
             <small>東港櫻花蝦、南投荔枝烏龍茶、屏東香水檸檬</small>
           </li>
         </ul>
+      </div>
+
+      <!-- 招牌甜點(官網實拍) -->
+      <div class="container">
+        <div class="sweets">
+          <figure class="sweet reveal">
+            <img src="images/sweet-cake.webp" width="1920" height="1080" loading="lazy"
+                 alt="白色甜點台上的巧克力旅人蛋糕">
+            <figcaption>
+              <p class="eyebrow">Handmade</p>
+              <h3>法式手工甜點</h3>
+              <p>嚴選台、日、法優質食材,以傳統手工製作。</p>
+            </figcaption>
+          </figure>
+          <figure class="sweet reveal">
+            <img src="images/sweet-dacquoise.webp" width="1920" height="1080" loading="lazy"
+                 alt="玫瑰達克瓦茲" style="--pos: 44% 52%">
+            <figcaption>
+              <p class="eyebrow">Award</p>
+              <h3>得獎達克瓦茲</h3>
+              <p>2026 新味食潮獎 特別獎</p>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
